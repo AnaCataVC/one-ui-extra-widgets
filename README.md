@@ -20,18 +20,19 @@
 
 ## Project Description
 
-**One UI Extra Widgets** expands the Samsung Galaxy home screen experience with fifteen customizable, battery-efficient widgets crafted around **Samsung One UI** design tokens (`26dp` squircle-like corner radii, adaptive day/night translucent surfaces, and ergonomic one-handed viewing headers). While tuned specifically for the **Samsung Galaxy A55 5G** (`1080×2340` Super AMOLED, **One UI 8.5 / Android 16**), the suite relies on standard Android Jetpack APIs (`minSdk = 26`, `targetSdk = 36`) so it runs seamlessly on any modern Android device without root or system privileges.
+**One UI Extra Widgets** expands the Samsung Galaxy home screen experience with sixteen customizable, battery-efficient widgets crafted around **Samsung One UI** design tokens (`26dp` squircle-like corner radii, adaptive day/night translucent surfaces, and ergonomic one-handed viewing headers). While tuned specifically for the **Samsung Galaxy A55 5G** (`1080×2340` Super AMOLED, **One UI 8.5 / Android 16**) and **Samsung Galaxy Z Flip 8** (`One UI 9 / Android 17`, including native **FlexWindow** cover-screen `sub_screen` support for Discman, Astrology, and Combined Weather), the suite relies on standard Android Jetpack APIs (`minSdk = 26`, `targetSdk = 36`) so it runs seamlessly on any modern Android device without root or system privileges.
 
 ### Key Features
 
-- **6 Modular One UI Weather, Solar & Astronomical Widgets** ([full specs](docs/weather-widgets.md)):
-  - Designed as compact pills (`SizeMode.Exact`) that resize smoothly across `1×1`, `2×1`, `2×2`, and `4×2` cards **without repeating ambient temperature** (already provided by Samsung's stock Weather widget):
+- **7 Modular One UI Weather, Solar & Astronomical Widgets** ([full specs](docs/weather-widgets.md)):
+  - Designed as compact pills (`SizeMode.Exact`) that resize smoothly across `1×1`, `2×1`, `2×2`, `4×2`, and Z Flip **FlexWindow** cards **without repeating ambient temperature** (already provided by Samsung's stock Weather widget):
   1. *Rain Probability (`OneUiRainWidget`)*: `Canvas` radial progress arc with a sculpted droplet showing 6-hour precipitation probability (`%`) and intensity tier via **Open-Meteo**.
   2. *Air Quality (`OneUiAqiWidget`)*: `270°` color-coded European `AQI` radial gauge with $\text{PM}_{2.5}$ and $\text{PM}_{10}$ ($\mu\text{g/m}^3$) breakdown.
   3. *Solar UV Index (`OneUiUvWidget`)*: `270°` solar radiation gauge mapped to the WHO `0–11+` scale with risk tier and SPF protection guidance.
   4. *Scientific Lunar Phase (`OneUiMoonPhaseWidget`)*: High-contrast `Canvas` lunar sphere with 100% scientific astronomical metrics (illumination `%`, synodic age `0.0–29.5 d`, solar elongation angle, and waxing/waning trend—zero astrological signs).
   5. *Solar Arc & Golden Hour (`OneUiSunArcWidget`)*: 100% offline `Canvas` solar elevation curve powered by `Astronomy Engine`, showing the active light phase (**Solar Day / Golden Hour / Blue Hour / Twilight / Night**), next Golden Hour transition, daylight duration, and exact sunrise/sunset times.
   6. *Night Sky & Stargazing Index (`OneUiStargazingWidget`)*: Crosses Open-Meteo `cloud_cover` with offline lunar darkness to score night-sky clarity (`0–100%`) and highlight naked-eye planets above the local horizon.
+  7. *Combined Environmental Overview (`OneUiWeatherOverviewWidget`)*: 4-in-1 `2×2` / `4×1` / `4×2` & FlexWindow card combining Rain Probability, European AQI, Solar UV Index, and Scientific Lunar Illumination in a single glanceable surface.
 - **100% Offline Astrology: Transits & Retrogrades Widget (`OneUiAstrologyWidget`)** ([full specs](docs/astrology-widget.md) · [ephemeris engine](docs/astrology-engine.md)): Powered locally by `Astronomy Engine` (`io.github.cosinekitty:astronomy`) with zero network calls. Computes apparent geocentric ecliptic longitudes ($\lambda$) and daily angular velocities ($d\lambda/dt$) to display a `Canvas` orbital Mercury emblem, the current **Sun Sign**, daily **Moon Zodiac Transit**, and a 5-planet strip showing whether **Mercury, Venus, Mars, Jupiter, or Saturn** are **Direct**, **Retrograde** ($d\lambda/dt < 0$), or in **Pre/Post-Retrograde Shadow** (without duplicating lunar phase illumination, which lives in `OneUiMoonPhaseWidget`).
 - **6 Retro Music Players — iPod Classic, 2000s USB MP3, Circular CD Discman, Cassette Walkman, Vinyl Turntable & MiniDisc** ([full specs](docs/retro-music-widgets.md)):
   1. *iPod Classic (`IpodClassicWidget`)*: Responsive `SizeMode.Exact` layout with album art, One UI progress bar with timestamps (`0:00`), a 5-zone `Canvas` Click Wheel with a dynamic Play/Pause center button, and device model fallback.
@@ -94,6 +95,7 @@ flowchart TD
 | **`utils/`** | Centralized `WidgetCanvasRenderer`, `MusicCanvasRenderer`, `AstrologyCanvasRenderer`, `LocaleHelper`, and `PermissionHelper` shared across widgets and activities with zero code duplication. |
 
 For detailed technical research, performance optimizations, and API specifications, see:
+- [docs/foldable-and-dual-screen-compatibility.md](docs/foldable-and-dual-screen-compatibility.md)
 - [docs/performance-and-battery.md](docs/performance-and-battery.md)
 - [docs/external-references/android-oneui-widgets-architecture.md](docs/external-references/android-oneui-widgets-architecture.md)
 

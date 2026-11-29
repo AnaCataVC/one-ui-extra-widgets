@@ -20,18 +20,19 @@
 
 ## Descripción del Proyecto
 
-**One UI Extra Widgets** amplía la pantalla de inicio de teléfonos Samsung Galaxy con quince widgets eficientes en batería y diseñados bajo los lineamientos visuales de **Samsung One UI** (esquinas redondeadas de `26dp`, superficies translúcidas adaptativas día/noche y cabeceras ergonómicas pensadas para el uso con una sola mano). Aunque su foco principal es el **Samsung Galaxy A55 5G** (pantalla Super AMOLED `1080×2340`, **One UI 8.5 / Android 16**), utiliza APIs estándar de Android Jetpack (`minSdk = 26`, `targetSdk = 36`) para garantizar compatibilidad total con cualquier teléfono Android moderno sin requerir root ni permisos de firma del sistema.
+**One UI Extra Widgets** amplía la pantalla de inicio de teléfonos Samsung Galaxy con dieciséis widgets eficientes en batería y diseñados bajo los lineamientos visuales de **Samsung One UI** (esquinas redondeadas de `26dp`, superficies translúcidas adaptativas día/noche y cabeceras ergonómicas pensadas para el uso con una sola mano). Aunque su foco principal es el **Samsung Galaxy A55 5G** (pantalla Super AMOLED `1080×2340`, **One UI 8.5 / Android 16**) y el **Samsung Galaxy Z Flip 8** (**One UI 9 / Android 17**, con soporte nativo **FlexWindow** `sub_screen` para Discman, Astrología y Clima Combinado), utiliza APIs estándar de Android Jetpack (`minSdk = 26`, `targetSdk = 36`) para garantizar compatibilidad total con cualquier teléfono Android moderno sin requerir root ni permisos de firma del sistema.
 
 ### Características Principales
 
-- **6 Widgets Modulares de Clima, Sol y Astronomía Científica One UI** ([especificaciones](docs/weather-widgets.md)):
-  - Diseñados como píldoras compactas (`SizeMode.Exact`) redimensionables en formatos `1×1`, `2×1`, `2×2` y `4×2` **sin repetir la temperatura actual** (ya cubierta por el widget nativo de Samsung):
+- **7 Widgets Modulares de Clima, Sol y Astronomía Científica One UI** ([especificaciones](docs/weather-widgets.md)):
+  - Diseñados como píldoras compactas (`SizeMode.Exact`) redimensionables en formatos `1×1`, `2×1`, `2×2`, `4×2` y cubierta **FlexWindow** **sin repetir la temperatura actual** (ya cubierta por el widget nativo de Samsung):
   1. *Probabilidad de Lluvia (`OneUiRainWidget`)*: Arco de progreso radial en `Canvas` con gota central esculpida que muestra la probabilidad máxima de precipitación en 6 horas (`%`) y su nivel de intensidad vía **Open-Meteo**.
   2. *Calidad del Aire (`OneUiAqiWidget`)*: Medidor radial de `270°` con código de color europeo (`AQI`) y desglose de material particulado $\text{PM}_{2.5}$ y $\text{PM}_{10}$ ($\mu\text{g/m}^3$).
   3. *Índice UV Solar (`OneUiUvWidget`)*: Medidor solar en arco de `270°` en escala OMS (`0–11+`) con nivel de riesgo y guía de protección FPS.
   4. *Fase Lunar Científica (`OneUiMoonPhaseWidget`)*: Esfera lunar `Canvas` de alto contraste con datos astronómicos 100% científicos (porcentaje de iluminación `%`, edad sinódica `0.0–29.5 d`, ángulo de elongación solar y ciclo creciente/menguante, sin signos astrológicos).
   5. *Arco Solar y Hora Dorada (`OneUiSunArcWidget`)*: Arco de elevación solar 100% offline en `Canvas` calculado con `Astronomy Engine`, mostrando la fase lumínica actual (**Día Solar / Hora Dorada / Hora Azul / Crepúsculo / Noche**), próxima transición de Hora Dorada, duración del día y horarios de amanecer/atardecer.
   6. *Cielo Nocturno y Observación Estelar (`OneUiStargazingWidget`)*: Cruza la nubosidad (`cloud_cover`) de Open-Meteo con la oscuridad lunar offline para puntuar la claridad del cielo nocturno (`0–100%`) e indicar qué planetas son visibles a simple vista sobre el horizonte local.
+  7. *Resumen Combinado (`OneUiWeatherOverviewWidget`)*: Tarjeta 4 en 1 (`2×2` / `4×1` / `4×2` y FlexWindow) que reúne Probabilidad de Lluvia, AQI Europeo, Índice UV Solar e Iluminación Lunar Científica en un único widget.
 - **Widget 100% Offline de Astrología: Tránsitos y Retrógrados (`OneUiAstrologyWidget`)** ([especificaciones](docs/astrology-widget.md) · [motor de efemérides](docs/astrology-engine.md)): Impulsado localmente por `Astronomy Engine` (`io.github.cosinekitty:astronomy`) sin consumo de datos móviles. Calcula longitudes eclípticas geocéntricas aparentes ($\lambda$) y velocidades angulares diarias ($d\lambda/dt$) para mostrar un emblema orbital `Canvas` de Mercurio, el **Signo Solar actual**, el **Tránsito Lunar del día** (signo zodiacal) y una barra de 5 planetas indicando si **Mercurio, Venus, Marte, Júpiter o Saturno** están **Directos**, **Retrógrados** ($d\lambda/dt < 0$) o en **Sombra Pre/Post-Retrógrada** (sin duplicar la fase lunar, exclusiva de `OneUiMoonPhaseWidget`).
 - **6 Reproductores de Música Retro — iPod Classic, MP3 USB 2000s, Discman CD, Walkman Cassette, Tocadiscos Vinilo y MiniDisc** ([especificaciones](docs/retro-music-widgets.md)):
   1. *iPod Classic (`IpodClassicWidget`)*: Diseño responsivo (`SizeMode.Exact`) con carátula de álbum, barra de progreso One UI con marcas de tiempo (`0:00`), rueda clic `Canvas` de 5 zonas táctiles con botón central dinámico y lectura del modelo del teléfono.
@@ -94,6 +95,7 @@ flowchart TD
 | **`utils/`** | Utilidades centralizadas `WidgetCanvasRenderer`, `MusicCanvasRenderer`, `AstrologyCanvasRenderer`, `LocaleHelper` y `PermissionHelper` reutilizadas entre widgets y actividades sin duplicación de lógica. |
 
 Para consultar la investigación técnica detallada, optimizaciones de rendimiento/batería y especificaciones de APIs, revisa:
+- [docs/foldable-and-dual-screen-compatibility.md](docs/foldable-and-dual-screen-compatibility.md)
 - [docs/performance-and-battery.md](docs/performance-and-battery.md)
 - [docs/external-references/android-oneui-widgets-architecture.md](docs/external-references/android-oneui-widgets-architecture.md)
 

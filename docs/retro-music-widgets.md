@@ -21,7 +21,7 @@ The Retro Music suite provides six home-screen players built with **Jetpack Glan
   - `STACKED`: Stacks the dark display bezel on top and redistributes the circular controls across the bottom when stretched vertically.
 
 ## 3. Circular Portable CD Discman (`DiscmanWidget`)
-- **Provider:** `app/src/main/res/xml/widget_music_discman_info.xml` (`2×2` default, `resizeMode="horizontal|vertical"`)
+- **Provider:** `app/src/main/res/xml/widget_music_discman_info.xml` (`2×2` default, `resizeMode="horizontal|vertical"`, `home_screen|keyguard` with Galaxy Z Flip **FlexWindow** `sub_screen` metadata)
 - **Visual Design:** 1:1 circular matte-graphite Discman body (`WidgetCanvasRenderer.renderDiscmanBodyBitmap`, `440px`) with metallic bevel rim, top-right lavender lid-release latch accent, `COMPACT DISC / DIGITAL AUDIO • ESP ANTI-SHOCK` branding, bottom perforated speaker grille arc, and transparent outer corners.
 - **LCD & Ergonomic Controls (`calculateDiscmanLayout`):** Scales `discSizeDp = min(width, height)` to preserve a 1:1 circle at any grid size, with an upper-middle **cyan** backlit LCD (`CD • PLAY`/`PAUSE`, battery indicator, track title, `00:00` timestamp, and subtitle without album art) above a 4-button row (`⏮`, larger primary `▶`/`⏸`, `⏭`, and `≡` menu).
 

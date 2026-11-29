@@ -1,8 +1,8 @@
 # Modular One UI Weather, Solar & Astronomical Widgets — Architecture & Visual Specs
 
-The Weather & Scientific Astronomy suite provides six independent, `SizeMode.Exact` home-screen widgets built with **Jetpack Glance**, deterministic **One UI Canvas** gauges (`WidgetCanvasRenderer`), **Open-Meteo** Forecast/Air Quality APIs, and offline **`Astronomy Engine`** calculations (targeting **Samsung One UI 8.5 / Android 16**, compatible with One UI 6.1–8.5).
+The Weather & Scientific Astronomy suite provides seven `SizeMode.Exact` home-screen widgets built with **Jetpack Glance**, deterministic **One UI Canvas** gauges (`WidgetCanvasRenderer`), **Open-Meteo** Forecast/Air Quality APIs, and offline **`Astronomy Engine`** calculations (targeting **Samsung One UI 8.5 / Android 16** and **One UI 9 / Android 17**, compatible with One UI 6.1–9, including **Galaxy Z Flip 8 FlexWindow** `sub_screen` support on `OneUiWeatherOverviewWidget`).
 
-By design, none of the six widgets display the current ambient temperature (`temperatureC`), avoiding visual redundancy with the pre-installed Samsung Weather widget and dedicating 100% of the card area to specialized environmental and astronomical gauges.
+By design, none of the seven widgets display the current ambient temperature (`temperatureC`), avoiding visual redundancy with the pre-installed Samsung Weather widget and dedicating 100% of the card area to specialized environmental and astronomical gauges.
 
 ---
 
