@@ -13,6 +13,6 @@
     android:targetCellHeight="2"
     android:updatePeriodMillis="14400000"
     android:configure="com.anacatavc.oneuiextrawidgets.ui.config.WidgetConfigActivity"
-    android:widgetCategory="home_screen"
+    android:widgetCategory="home_screen|keyguard"
     android:widgetFeatures="reconfigurable|configuration_optional"
     tools:targetApi="p" />

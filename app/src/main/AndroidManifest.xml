@@ -28,7 +28,9 @@
 
         <activity
             android:name=".MainActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout"
             android:exported="true"
+            android:resizeableActivity="true"
             android:theme="@style/Theme.OneUiExtraWidgets">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -39,8 +41,10 @@
         <!-- Per-Instance Widget Transparency Configuration -->
         <activity
             android:name=".ui.config.WidgetConfigActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout"
             android:exported="true"
             android:label="@string/widget_config_title"
+            android:resizeableActivity="true"
             android:theme="@style/Theme.OneUiExtraWidgets">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
@@ -136,6 +140,22 @@
                 android:resource="@xml/widget_weather_stargazing_info" />
         </receiver>
 
+        <!-- 1g. Weather Widget: Combined Environmental Overview -->
+        <receiver
+            android:name=".widgets.weather.OneUiWeatherOverviewWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_weather_overview_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_weather_overview_info" />
+            <meta-data
+                android:name="com.samsung.android.appwidget.provider"
+                android:resource="@xml/samsung_sub_screen_provider" />
+        </receiver>
+
         <!-- 2. Astrology Widget (Sun/Moon Sign + Mercury & Planetary Retrogrades) -->
         <receiver
             android:name=".widgets.astrology.OneUiAstrologyWidgetReceiver"
@@ -147,6 +167,9 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_astrology_info" />
+            <meta-data
+                android:name="com.samsung.android.appwidget.provider"
+                android:resource="@xml/samsung_sub_screen_provider" />
         </receiver>
 
         <!-- 3. Retro Music Widget: iPod Classic -->
@@ -186,6 +209,9 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_music_discman_info" />
+            <meta-data
+                android:name="com.samsung.android.appwidget.provider"
+                android:resource="@xml/samsung_sub_screen_provider" />
         </receiver>
 
         <!-- 6. Retro Music Widget: 80s/90s Cassette Walkman -->
