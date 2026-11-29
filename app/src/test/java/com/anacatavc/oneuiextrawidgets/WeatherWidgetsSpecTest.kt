@@ -4,7 +4,9 @@ import com.anacatavc.oneuiextrawidgets.widgets.weather.AqiQualityLevel
 import com.anacatavc.oneuiextrawidgets.widgets.weather.RainIntensityLevel
 import com.anacatavc.oneuiextrawidgets.widgets.weather.UvRiskLevel
 import com.anacatavc.oneuiextrawidgets.widgets.weather.WeatherCardLayoutMode
+import com.anacatavc.oneuiextrawidgets.widgets.weather.WeatherOverviewLayoutMode
 import com.anacatavc.oneuiextrawidgets.widgets.weather.calculateWeatherCardLayout
+import com.anacatavc.oneuiextrawidgets.widgets.weather.calculateWeatherOverviewLayout
 import com.anacatavc.oneuiextrawidgets.widgets.weather.classifyAqiLevel
 import com.anacatavc.oneuiextrawidgets.widgets.weather.classifyRainLevel
 import com.anacatavc.oneuiextrawidgets.widgets.weather.classifyUvLevel
@@ -112,5 +114,44 @@ class WeatherWidgetsSpecTest {
         assertEquals(UvRiskLevel.VERY_HIGH, classifyUvLevel(7.5))
         assertEquals(UvRiskLevel.VERY_HIGH, classifyUvLevel(10.4))
         assertEquals(UvRiskLevel.EXTREME, classifyUvLevel(10.5))
+    }
+
+    @Test
+    fun `weather overview 2x2 cell selects COMPACT mode`() {
+        val spec = calculateWeatherOverviewLayout(widthDp = 155f, heightDp = 155f)
+
+        assertEquals(WeatherOverviewLayoutMode.COMPACT, spec.mode)
+        assertEquals(12f, spec.cardPaddingDp, 0.01f)
+        assertEquals(26f, spec.iconSizeDp, 0.01f)
+        assertFalse(spec.showSubtitles)
+        assertFalse(spec.showCloudFooter)
+    }
+
+    @Test
+    fun `weather overview 4x1 wide cell selects WIDE mode with subtitles`() {
+        val spec = calculateWeatherOverviewLayout(widthDp = 300f, heightDp = 140f)
+
+        assertEquals(WeatherOverviewLayoutMode.WIDE, spec.mode)
+        assertTrue(spec.showSubtitles)
+        assertFalse(spec.showCloudFooter)
+    }
+
+    @Test
+    fun `weather overview FlexWindow 352x339 cell selects EXPANDED mode with cloud footer`() {
+        val spec = calculateWeatherOverviewLayout(widthDp = 352f, heightDp = 339f)
+
+        assertEquals(WeatherOverviewLayoutMode.EXPANDED, spec.mode)
+        assertEquals(14f, spec.cardPaddingDp, 0.01f)
+        assertEquals(34f, spec.iconSizeDp, 0.01f)
+        assertTrue(spec.showSubtitles)
+        assertTrue(spec.showCloudFooter)
+    }
+
+    @Test
+    fun `weather overview handles NaN and negative bounds safely`() {
+        val spec = calculateWeatherOverviewLayout(widthDp = Float.NaN, heightDp = -10f)
+
+        assertEquals(WeatherOverviewLayoutMode.COMPACT, spec.mode)
+        assertEquals(26f, spec.iconSizeDp, 0.01f)
     }
 }

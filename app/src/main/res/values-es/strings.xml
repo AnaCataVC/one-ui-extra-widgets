@@ -36,10 +36,13 @@
     <string name="widget_weather_sun_arc_desc">Arco solar 100% offline, Hora Dorada y Azul, y horarios exactos de amanecer y atardecer</string>
     <string name="widget_weather_stargazing_title">Cielo Nocturno: Observación Estelar</string>
     <string name="widget_weather_stargazing_desc">Índice de cielo nocturno (0–100%) con nubosidad, brillo lunar y planetas visibles</string>
+    <string name="widget_weather_overview_title">Clima One UI: Resumen Combinado</string>
+    <string name="widget_weather_overview_desc">Tarjeta 4 en 1 con prob. de lluvia, AQI europeo, índice UV solar y fase lunar científica</string>
     <string name="weather_rain_prob">Prob. Lluvia (6h)</string>
     <string name="weather_rain_low">Prob. Baja</string>
     <string name="weather_aqi_label">Calidad del Aire (AQI)</string>
     <string name="weather_uv_label">Índice UV Solar</string>
+    <string name="weather_moon_short_label">Ilum. Lunar</string>
     <string name="weather_uv_moderate">Moderado</string>
     <string name="weather_sun_arc_preview_label">Hora Dorada</string>
     <string name="weather_stargazing_preview_label">Cielo Óptimo</string>

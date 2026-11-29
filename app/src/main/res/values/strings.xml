@@ -36,10 +36,13 @@
     <string name="widget_weather_sun_arc_desc">100% offline solar elevation arc, Golden/Blue Hour, sunrise &amp; sunset times</string>
     <string name="widget_weather_stargazing_title">One UI Night Sky: Stargazing Index</string>
     <string name="widget_weather_stargazing_desc">Night sky clarity score (0–100%) combining cloud cover, moon glare &amp; visible planets</string>
+    <string name="widget_weather_overview_title">One UI Weather: Combined Overview</string>
+    <string name="widget_weather_overview_desc">Compact 4-in-1 environmental card: rain probability, European AQI, solar UV &amp; lunar phase</string>
     <string name="weather_rain_prob">Rain Prob. (6h)</string>
     <string name="weather_rain_low">Low Chance</string>
     <string name="weather_aqi_label">Air Quality (AQI)</string>
     <string name="weather_uv_label">Solar UV Index</string>
+    <string name="weather_moon_short_label">Lunar Illum.</string>
     <string name="weather_uv_moderate">Moderate</string>
     <string name="weather_sun_arc_preview_label">Golden Hour</string>
     <string name="weather_stargazing_preview_label">Clear Sky</string>

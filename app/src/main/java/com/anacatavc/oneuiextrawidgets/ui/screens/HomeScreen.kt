@@ -83,11 +83,15 @@ fun HomeScreen(
 
         // Available Widgets Gallery Card
         val catalogTitle = if (isSpanish) {
-            "Catálogo de Widgets One UI (15 incluidos)"
+            "Catálogo de Widgets One UI (16 incluidos)"
         } else {
-            "One UI Widget Catalog (15 included)"
+            "One UI Widget Catalog (16 included)"
         }
         OneUiCard(title = catalogTitle) {
+            WidgetSummaryItem(
+                title = stringResource(R.string.widget_weather_overview_title),
+                desc = stringResource(R.string.widget_weather_overview_desc)
+            )
             WidgetSummaryItem(
                 title = stringResource(R.string.widget_weather_rain_title),
                 desc = stringResource(R.string.widget_weather_rain_desc)

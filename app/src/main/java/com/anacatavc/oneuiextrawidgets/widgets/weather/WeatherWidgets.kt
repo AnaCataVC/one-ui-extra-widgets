@@ -984,13 +984,422 @@ internal fun DetailSubPill(
     }
 }
 
+internal enum class WeatherOverviewLayoutMode {
+    COMPACT,
+    WIDE,
+    EXPANDED
+}
+
+internal data class WeatherOverviewLayoutSpec(
+    val mode: WeatherOverviewLayoutMode,
+    val cardPaddingDp: Float,
+    val iconSizeDp: Float,
+    val showSubtitles: Boolean,
+    val showCloudFooter: Boolean
+)
+
+internal fun calculateWeatherOverviewLayout(
+    widthDp: Float,
+    heightDp: Float
+): WeatherOverviewLayoutSpec {
+    val safeW = if (widthDp.isNaN()) 140f else widthDp.coerceAtLeast(140f)
+    val safeH = if (heightDp.isNaN()) 110f else heightDp.coerceAtLeast(110f)
+
+    val mode = when {
+        safeW >= 240f && safeH < 185f -> WeatherOverviewLayoutMode.WIDE
+        safeW >= 240f && safeH >= 185f -> WeatherOverviewLayoutMode.EXPANDED
+        else -> WeatherOverviewLayoutMode.COMPACT
+    }
+
+    return when (mode) {
+        WeatherOverviewLayoutMode.COMPACT -> WeatherOverviewLayoutSpec(
+            mode = mode,
+            cardPaddingDp = 12f,
+            iconSizeDp = 26f,
+            showSubtitles = false,
+            showCloudFooter = false
+        )
+        WeatherOverviewLayoutMode.WIDE -> WeatherOverviewLayoutSpec(
+            mode = mode,
+            cardPaddingDp = 12f,
+            iconSizeDp = 28f,
+            showSubtitles = true,
+            showCloudFooter = false
+        )
+        WeatherOverviewLayoutMode.EXPANDED -> WeatherOverviewLayoutSpec(
+            mode = mode,
+            cardPaddingDp = 14f,
+            iconSizeDp = 34f,
+            showSubtitles = true,
+            showCloudFooter = safeH >= 240f
+        )
+    }
+}
+
+/**
+ * 7. Combined Environmental Overview Widget (2×2 Default, Resizable & FlexWindow-ready, Zero Temp)
+ */
+class OneUiWeatherOverviewWidget : GlanceAppWidget() {
+
+    override val sizeMode: SizeMode = SizeMode.Exact
+
+    override suspend fun provideGlance(context: Context, id: GlanceId) {
+        val weatherFlow = AppPreferences.observeWeather(context)
+        val initialWeather = weatherFlow.first()
+        val lunarStatus = AstrologyEngine.computeLunarStatus()
+        val opacityFlow = WidgetInstanceHelper.observeWidgetOpacity(context, id)
+        val initialOpacity = opacityFlow.first()
+        val fontScaleFlow = WidgetInstanceHelper.observeWidgetFontScale(context, id)
+        val initialFontScale = fontScaleFlow.first()
+        val isDark = OneUiGlanceTokens.isNightModeActive(context)
+
+        provideContent {
+            val state by weatherFlow.collectAsState(initial = initialWeather)
+            val opacityPct by opacityFlow.collectAsState(initial = initialOpacity)
+            val fontScaleMode by fontScaleFlow.collectAsState(initial = initialFontScale)
+            val isEs = LocaleHelper.isSpanishActive()
+            val size = LocalSize.current
+            val layout = calculateWeatherOverviewLayout(size.width.value, size.height.value)
+
+            WeatherOverviewContent(
+                context = context,
+                state = state,
+                lunar = lunarStatus,
+                layout = layout,
+                isDarkTheme = isDark,
+                isSpanish = isEs,
+                opacityPct = opacityPct,
+                fontScaleMode = fontScaleMode
+            )
+        }
+    }
+
+    @Composable
+    private fun WeatherOverviewContent(
+        context: Context,
+        state: CachedWeatherState,
+        lunar: LunarPhaseStatus,
+        layout: WeatherOverviewLayoutSpec,
+        isDarkTheme: Boolean,
+        isSpanish: Boolean,
+        opacityPct: Int,
+        fontScaleMode: WidgetFontScaleMode
+    ) {
+        val clickIntent = createWeatherDetailIntent(context)
+        val surfaceBg = OneUiGlanceTokens.surfaceBackground(opacityPct)
+        val innerBg = OneUiGlanceTokens.innerCardSurface(opacityPct)
+        val systemScale = OneUiGlanceTokens.systemFontScale(context)
+        val isCompact = layout.mode == WeatherOverviewLayoutMode.COMPACT
+        val sp: (Float) -> TextUnit = { base ->
+            OneUiGlanceTokens.scaledSp(
+                baseSp = base,
+                systemFontScale = systemScale,
+                mode = fontScaleMode,
+                isCompactLayout = isCompact
+            )
+        }
+
+        val rainLevel = classifyRainLevel(state.rainProbabilityPct)
+        val rainColor = when (rainLevel) {
+            RainIntensityLevel.DRY -> OneUiGlanceTokens.WeatherGoodGreen
+            RainIntensityLevel.LOW -> OneUiGlanceTokens.WeatherRainCyan
+            RainIntensityLevel.MODERATE -> OneUiGlanceTokens.OneUiAccentBlue
+            RainIntensityLevel.HIGH -> OneUiGlanceTokens.WeatherModerateAmber
+        }
+        val aqiLevel = classifyAqiLevel(state.europeanAqi)
+        val aqiColor = when (aqiLevel) {
+            AqiQualityLevel.GOOD -> OneUiGlanceTokens.WeatherGoodGreen
+            AqiQualityLevel.FAIR -> OneUiGlanceTokens.WeatherFairTeal
+            AqiQualityLevel.MODERATE -> OneUiGlanceTokens.WeatherModerateAmber
+            AqiQualityLevel.POOR -> OneUiGlanceTokens.WeatherPoorOrange
+            AqiQualityLevel.VERY_POOR -> OneUiGlanceTokens.WeatherDangerRed
+        }
+        val uvLevel = classifyUvLevel(state.uvIndex)
+        val uvColor = when (uvLevel) {
+            UvRiskLevel.LOW -> OneUiGlanceTokens.WeatherGoodGreen
+            UvRiskLevel.MODERATE -> OneUiGlanceTokens.WeatherModerateAmber
+            UvRiskLevel.HIGH -> OneUiGlanceTokens.WeatherPoorOrange
+            UvRiskLevel.VERY_HIGH, UvRiskLevel.EXTREME -> OneUiGlanceTokens.WeatherDangerRed
+        }
+
+        val iconPx = 96
+        val rainBmp = remember(state.rainProbabilityPct, isDarkTheme) {
+            WidgetCanvasRenderer.renderRainGaugeBitmap(state.rainProbabilityPct, iconPx, isDarkTheme)
+        }
+        val aqiBmp = remember(state.europeanAqi, isDarkTheme) {
+            WidgetCanvasRenderer.renderAqiGaugeBitmap(state.europeanAqi, iconPx, isDarkTheme)
+        }
+        val uvBmp = remember(state.uvIndex, isDarkTheme) {
+            WidgetCanvasRenderer.renderUvGaugeBitmap(state.uvIndex, iconPx, isDarkTheme)
+        }
+        val moonBmp = remember(lunar.phaseAngleDeg, isDarkTheme) {
+            WidgetCanvasRenderer.renderMoonPhaseBitmap(lunar.phaseAngleDeg, iconPx, isDarkTheme)
+        }
+
+        val rainLabel = if (isEs) "Lluvia" else "Rain"
+        val aqiLabel = "AQI"
+        val uvLabel = "UV"
+        val moonLabel = if (isEs) "Luna" else "Moon"
+        val uvFormatted = String.format(Locale.US, "%.1f", state.uvIndex)
+        val refreshDesc = context.getString(R.string.weather_refresh)
+
+        Column(
+            modifier = GlanceModifier
+                .fillMaxSize()
+                .cornerRadius(OneUiGlanceTokens.CornerRadius)
+                .background(surfaceBg)
+                .padding(layout.cardPaddingDp.dp)
+                .clickable(actionStartActivity(clickIntent))
+        ) {
+            Row(
+                modifier = GlanceModifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = state.cityName,
+                    style = TextStyle(
+                        color = OneUiGlanceTokens.PrimaryText,
+                        fontSize = sp(if (isCompact) 13f else 15f),
+                        fontWeight = FontWeight.Bold
+                    ),
+                    maxLines = 1,
+                    modifier = GlanceModifier.defaultWeight()
+                )
+                RefreshPillBadge(
+                    label = "↻",
+                    contentDesc = refreshDesc,
+                    background = innerBg,
+                    fontSize = sp(11f),
+                    refreshAction = actionRunCallback<RefreshWeatherAction>()
+                )
+            }
+
+            Spacer(modifier = GlanceModifier.height(8.dp))
+
+            if (layout.mode == WeatherOverviewLayoutMode.WIDE) {
+                Row(
+                    modifier = GlanceModifier.fillMaxWidth().defaultWeight(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    OverviewMetricTile(
+                        bitmap = rainBmp,
+                        label = rainLabel,
+                        value = "${state.rainProbabilityPct}%",
+                        subtitle = if (isEs) "Próx. 6h" else "Next 6h",
+                        valueColor = rainColor,
+                        iconSizeDp = layout.iconSizeDp,
+                        background = innerBg,
+                        showSubtitle = layout.showSubtitles,
+                        sp = sp,
+                        modifier = GlanceModifier.defaultWeight().fillMaxSize()
+                    )
+                    Spacer(modifier = GlanceModifier.width(6.dp))
+                    OverviewMetricTile(
+                        bitmap = aqiBmp,
+                        label = aqiLabel,
+                        value = "${state.europeanAqi}",
+                        subtitle = aqiStatusText(aqiLevel, isEs),
+                        valueColor = aqiColor,
+                        iconSizeDp = layout.iconSizeDp,
+                        background = innerBg,
+                        showSubtitle = layout.showSubtitles,
+                        sp = sp,
+                        modifier = GlanceModifier.defaultWeight().fillMaxSize()
+                    )
+                    Spacer(modifier = GlanceModifier.width(6.dp))
+                    OverviewMetricTile(
+                        bitmap = uvBmp,
+                        label = uvLabel,
+                        value = uvFormatted,
+                        subtitle = uvStatusText(uvLevel, isEs),
+                        valueColor = uvColor,
+                        iconSizeDp = layout.iconSizeDp,
+                        background = innerBg,
+                        showSubtitle = layout.showSubtitles,
+                        sp = sp,
+                        modifier = GlanceModifier.defaultWeight().fillMaxSize()
+                    )
+                    Spacer(modifier = GlanceModifier.width(6.dp))
+                    OverviewMetricTile(
+                        bitmap = moonBmp,
+                        label = moonLabel,
+                        value = "${lunar.illuminationPct}%",
+                        subtitle = lunar.localizedPhaseName(isEs),
+                        valueColor = OneUiGlanceTokens.PrimaryText,
+                        iconSizeDp = layout.iconSizeDp,
+                        background = innerBg,
+                        showSubtitle = layout.showSubtitles,
+                        sp = sp,
+                        modifier = GlanceModifier.defaultWeight().fillMaxSize()
+                    )
+                }
+            } else {
+                Row(
+                    modifier = GlanceModifier.fillMaxWidth().defaultWeight(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    OverviewMetricTile(
+                        bitmap = rainBmp,
+                        label = rainLabel,
+                        value = "${state.rainProbabilityPct}%",
+                        subtitle = if (isEs) "Próx. 6h" else "Next 6h",
+                        valueColor = rainColor,
+                        iconSizeDp = layout.iconSizeDp,
+                        background = innerBg,
+                        showSubtitle = layout.showSubtitles,
+                        sp = sp,
+                        modifier = GlanceModifier.defaultWeight().fillMaxSize()
+                    )
+                    Spacer(modifier = GlanceModifier.width(8.dp))
+                    OverviewMetricTile(
+                        bitmap = aqiBmp,
+                        label = aqiLabel,
+                        value = "${state.europeanAqi}",
+                        subtitle = aqiStatusText(aqiLevel, isEs),
+                        valueColor = aqiColor,
+                        iconSizeDp = layout.iconSizeDp,
+                        background = innerBg,
+                        showSubtitle = layout.showSubtitles,
+                        sp = sp,
+                        modifier = GlanceModifier.defaultWeight().fillMaxSize()
+                    )
+                }
+                Spacer(modifier = GlanceModifier.height(8.dp))
+                Row(
+                    modifier = GlanceModifier.fillMaxWidth().defaultWeight(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    OverviewMetricTile(
+                        bitmap = uvBmp,
+                        label = uvLabel,
+                        value = uvFormatted,
+                        subtitle = uvStatusText(uvLevel, isEs),
+                        valueColor = uvColor,
+                        iconSizeDp = layout.iconSizeDp,
+                        background = innerBg,
+                        showSubtitle = layout.showSubtitles,
+                        sp = sp,
+                        modifier = GlanceModifier.defaultWeight().fillMaxSize()
+                    )
+                    Spacer(modifier = GlanceModifier.width(8.dp))
+                    OverviewMetricTile(
+                        bitmap = moonBmp,
+                        label = moonLabel,
+                        value = "${lunar.illuminationPct}%",
+                        subtitle = lunar.localizedPhaseName(isEs),
+                        valueColor = OneUiGlanceTokens.PrimaryText,
+                        iconSizeDp = layout.iconSizeDp,
+                        background = innerBg,
+                        showSubtitle = layout.showSubtitles,
+                        sp = sp,
+                        modifier = GlanceModifier.defaultWeight().fillMaxSize()
+                    )
+                }
+            }
+
+            if (layout.showCloudFooter) {
+                Spacer(modifier = GlanceModifier.height(8.dp))
+                val cloudText = if (isEs) {
+                    "Nubosidad: ${state.cloudCoverPct}% • PM2.5: ${state.pm25.roundToInt()}"
+                } else {
+                    "Cloud Cover: ${state.cloudCoverPct}% • PM2.5: ${state.pm25.roundToInt()}"
+                }
+                Text(
+                    text = cloudText,
+                    style = TextStyle(
+                        color = OneUiGlanceTokens.SecondaryText,
+                        fontSize = sp(11f),
+                        fontWeight = FontWeight.Medium
+                    ),
+                    maxLines = 1
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun OverviewMetricTile(
+    bitmap: Bitmap,
+    label: String,
+    value: String,
+    subtitle: String,
+    valueColor: ColorProvider,
+    iconSizeDp: Float,
+    background: ColorProvider,
+    showSubtitle: Boolean,
+    sp: (Float) -> TextUnit,
+    modifier: GlanceModifier = GlanceModifier
+) {
+    Row(
+        modifier = modifier
+            .cornerRadius(OneUiGlanceTokens.InnerRadius)
+            .background(background)
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Image(
+            provider = ImageProvider(bitmap),
+            contentDescription = label,
+            modifier = GlanceModifier.size(iconSizeDp.dp)
+        )
+        Spacer(modifier = GlanceModifier.width(6.dp))
+        Column(modifier = GlanceModifier.defaultWeight()) {
+            Text(
+                text = label,
+                style = TextStyle(
+                    color = OneUiGlanceTokens.SecondaryText,
+                    fontSize = sp(10f)
+                ),
+                maxLines = 1
+            )
+            Text(
+                text = value,
+                style = TextStyle(
+                    color = valueColor,
+                    fontSize = sp(14f),
+                    fontWeight = FontWeight.Bold
+                ),
+                maxLines = 1
+            )
+            if (showSubtitle) {
+                Text(
+                    text = subtitle,
+                    style = TextStyle(
+                        color = OneUiGlanceTokens.SecondaryText,
+                        fontSize = sp(9.5f)
+                    ),
+                    maxLines = 1
+                )
+            }
+        }
+    }
+}
+
+private fun aqiStatusText(level: AqiQualityLevel, isSpanish: Boolean): String = when (level) {
+    AqiQualityLevel.GOOD -> if (isSpanish) "Buena" else "Good"
+    AqiQualityLevel.FAIR -> if (isSpanish) "Aceptable" else "Fair"
+    AqiQualityLevel.MODERATE -> if (isSpanish) "Moderada" else "Moderate"
+    AqiQualityLevel.POOR -> if (isSpanish) "Mala" else "Poor"
+    AqiQualityLevel.VERY_POOR -> if (isSpanish) "Muy Mala" else "Very Poor"
+}
+
+private fun uvStatusText(level: UvRiskLevel, isSpanish: Boolean): String = when (level) {
+    UvRiskLevel.LOW -> if (isSpanish) "Bajo" else "Low"
+    UvRiskLevel.MODERATE -> if (isSpanish) "Moderado" else "Moderate"
+    UvRiskLevel.HIGH -> if (isSpanish) "Alto" else "High"
+    UvRiskLevel.VERY_HIGH -> if (isSpanish) "Muy Alto" else "Very High"
+    UvRiskLevel.EXTREME -> if (isSpanish) "Extremo" else "Extreme"
+}
+
 private fun weatherWidgets() = listOf(
     OneUiRainWidget(),
     OneUiAqiWidget(),
     OneUiUvWidget(),
     OneUiMoonPhaseWidget(),
     OneUiSunArcWidget(),
-    OneUiStargazingWidget()
+    OneUiStargazingWidget(),
+    OneUiWeatherOverviewWidget()
 )
 
 suspend fun hasAnyWeatherWidgets(context: Context): Boolean {
@@ -1070,4 +1479,8 @@ class OneUiSunArcWidgetReceiver : OneUiGlanceWidgetReceiver() {
 
 class OneUiStargazingWidgetReceiver : OneUiGlanceWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = OneUiStargazingWidget()
+}
+
+class OneUiWeatherOverviewWidgetReceiver : OneUiGlanceWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = OneUiWeatherOverviewWidget()
 }
