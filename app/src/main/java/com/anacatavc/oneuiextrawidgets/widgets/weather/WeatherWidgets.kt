@@ -1046,7 +1046,7 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val weatherFlow = AppPreferences.observeWeather(context)
         val initialWeather = weatherFlow.first()
-        val lunarStatus = AstrologyEngine.computeLunarStatus()
+        val lunarStatus = AstrologyEngine.computeSnapshot().lunarStatus
         val opacityFlow = WidgetInstanceHelper.observeWidgetOpacity(context, id)
         val initialOpacity = opacityFlow.first()
         val fontScaleFlow = WidgetInstanceHelper.observeWidgetFontScale(context, id)
@@ -1108,18 +1108,18 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
         }
         val aqiLevel = classifyAqiLevel(state.europeanAqi)
         val aqiColor = when (aqiLevel) {
-            AqiQualityLevel.GOOD -> OneUiGlanceTokens.WeatherGoodGreen
-            AqiQualityLevel.FAIR -> OneUiGlanceTokens.WeatherFairTeal
+            AqiQualityLevel.GOOD, AqiQualityLevel.FAIR -> OneUiGlanceTokens.WeatherGoodGreen
             AqiQualityLevel.MODERATE -> OneUiGlanceTokens.WeatherModerateAmber
-            AqiQualityLevel.POOR -> OneUiGlanceTokens.WeatherPoorOrange
-            AqiQualityLevel.VERY_POOR -> OneUiGlanceTokens.WeatherDangerRed
+            AqiQualityLevel.POOR -> OneUiGlanceTokens.WeatherDangerRed
+            AqiQualityLevel.VERY_POOR -> OneUiGlanceTokens.WeatherExtremePurple
         }
         val uvLevel = classifyUvLevel(state.uvIndex)
         val uvColor = when (uvLevel) {
             UvRiskLevel.LOW -> OneUiGlanceTokens.WeatherGoodGreen
             UvRiskLevel.MODERATE -> OneUiGlanceTokens.WeatherModerateAmber
-            UvRiskLevel.HIGH -> OneUiGlanceTokens.WeatherPoorOrange
-            UvRiskLevel.VERY_HIGH, UvRiskLevel.EXTREME -> OneUiGlanceTokens.WeatherDangerRed
+            UvRiskLevel.HIGH -> OneUiGlanceTokens.WeatherHighOrange
+            UvRiskLevel.VERY_HIGH -> OneUiGlanceTokens.WeatherDangerRed
+            UvRiskLevel.EXTREME -> OneUiGlanceTokens.WeatherExtremePurple
         }
 
         val iconPx = 96
@@ -1132,14 +1132,14 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
         val uvBmp = remember(state.uvIndex, isDarkTheme) {
             WidgetCanvasRenderer.renderUvGaugeBitmap(state.uvIndex, iconPx, isDarkTheme)
         }
-        val moonBmp = remember(lunar.phaseAngleDeg, isDarkTheme) {
-            WidgetCanvasRenderer.renderMoonPhaseBitmap(lunar.phaseAngleDeg, iconPx, isDarkTheme)
+        val moonBmp = remember(lunar.phaseAngleDeg) {
+            WidgetCanvasRenderer.renderMoonPhaseBitmap(lunar.phaseAngleDeg, iconPx)
         }
 
-        val rainLabel = if (isEs) "Lluvia" else "Rain"
+        val rainLabel = if (isSpanish) "Lluvia" else "Rain"
         val aqiLabel = "AQI"
         val uvLabel = "UV"
-        val moonLabel = if (isEs) "Luna" else "Moon"
+        val moonLabel = if (isSpanish) "Luna" else "Moon"
         val uvFormatted = String.format(Locale.US, "%.1f", state.uvIndex)
         val refreshDesc = context.getString(R.string.weather_refresh)
 
@@ -1185,7 +1185,7 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
                         bitmap = rainBmp,
                         label = rainLabel,
                         value = "${state.rainProbabilityPct}%",
-                        subtitle = if (isEs) "Próx. 6h" else "Next 6h",
+                        subtitle = if (isSpanish) "Próx. 6h" else "Next 6h",
                         valueColor = rainColor,
                         iconSizeDp = layout.iconSizeDp,
                         background = innerBg,
@@ -1198,7 +1198,7 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
                         bitmap = aqiBmp,
                         label = aqiLabel,
                         value = "${state.europeanAqi}",
-                        subtitle = aqiStatusText(aqiLevel, isEs),
+                        subtitle = aqiStatusText(aqiLevel, isSpanish),
                         valueColor = aqiColor,
                         iconSizeDp = layout.iconSizeDp,
                         background = innerBg,
@@ -1211,7 +1211,7 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
                         bitmap = uvBmp,
                         label = uvLabel,
                         value = uvFormatted,
-                        subtitle = uvStatusText(uvLevel, isEs),
+                        subtitle = uvStatusText(uvLevel, isSpanish),
                         valueColor = uvColor,
                         iconSizeDp = layout.iconSizeDp,
                         background = innerBg,
@@ -1223,8 +1223,8 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
                     OverviewMetricTile(
                         bitmap = moonBmp,
                         label = moonLabel,
-                        value = "${lunar.illuminationPct}%",
-                        subtitle = lunar.localizedPhaseName(isEs),
+                        value = "${lunar.illuminationPercent}%",
+                        subtitle = lunar.localizedPhaseName(isSpanish),
                         valueColor = OneUiGlanceTokens.PrimaryText,
                         iconSizeDp = layout.iconSizeDp,
                         background = innerBg,
@@ -1242,7 +1242,7 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
                         bitmap = rainBmp,
                         label = rainLabel,
                         value = "${state.rainProbabilityPct}%",
-                        subtitle = if (isEs) "Próx. 6h" else "Next 6h",
+                        subtitle = if (isSpanish) "Próx. 6h" else "Next 6h",
                         valueColor = rainColor,
                         iconSizeDp = layout.iconSizeDp,
                         background = innerBg,
@@ -1255,7 +1255,7 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
                         bitmap = aqiBmp,
                         label = aqiLabel,
                         value = "${state.europeanAqi}",
-                        subtitle = aqiStatusText(aqiLevel, isEs),
+                        subtitle = aqiStatusText(aqiLevel, isSpanish),
                         valueColor = aqiColor,
                         iconSizeDp = layout.iconSizeDp,
                         background = innerBg,
@@ -1273,7 +1273,7 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
                         bitmap = uvBmp,
                         label = uvLabel,
                         value = uvFormatted,
-                        subtitle = uvStatusText(uvLevel, isEs),
+                        subtitle = uvStatusText(uvLevel, isSpanish),
                         valueColor = uvColor,
                         iconSizeDp = layout.iconSizeDp,
                         background = innerBg,
@@ -1285,8 +1285,8 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
                     OverviewMetricTile(
                         bitmap = moonBmp,
                         label = moonLabel,
-                        value = "${lunar.illuminationPct}%",
-                        subtitle = lunar.localizedPhaseName(isEs),
+                        value = "${lunar.illuminationPercent}%",
+                        subtitle = lunar.localizedPhaseName(isSpanish),
                         valueColor = OneUiGlanceTokens.PrimaryText,
                         iconSizeDp = layout.iconSizeDp,
                         background = innerBg,
@@ -1299,7 +1299,7 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
 
             if (layout.showCloudFooter) {
                 Spacer(modifier = GlanceModifier.height(8.dp))
-                val cloudText = if (isEs) {
+                val cloudText = if (isSpanish) {
                     "Nubosidad: ${state.cloudCoverPct}% • PM2.5: ${state.pm25.roundToInt()}"
                 } else {
                     "Cloud Cover: ${state.cloudCoverPct}% • PM2.5: ${state.pm25.roundToInt()}"
