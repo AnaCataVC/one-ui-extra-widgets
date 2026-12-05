@@ -7,11 +7,13 @@ import androidx.compose.runtime.remember
 import androidx.glance.action.Action
 import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.action.actionStartActivity
+import com.anacatavc.oneuiextrawidgets.MainActivity
 import com.anacatavc.oneuiextrawidgets.data.media.ActiveMediaState
 
 internal enum class PlayTapTarget {
     TOGGLE_SESSION,
-    LAUNCH_PREFERRED_APP
+    LAUNCH_PREFERRED_APP,
+    OPEN_MUSIC_APP_PICKER
 }
 
 /**
@@ -21,6 +23,9 @@ internal enum class PlayTapTarget {
  * in both cases the button must keep working as a plain play/pause toggle so Pause stays reachable.
  * A paused session from another app (a video, a podcast) does not block the launch, otherwise the
  * configured app would almost never open.
+ *
+ * With no launchable app chosen and no session to control, a toggle would do nothing at all, so Play
+ * opens the picker instead: that is how the user discovers the setting.
  */
 internal fun resolvePlayTapTarget(
     preferredPackage: String?,
@@ -30,7 +35,12 @@ internal fun resolvePlayTapTarget(
 ): PlayTapTarget {
     val canLaunch = !preferredPackage.isNullOrBlank() && isPreferredLaunchable
     val sessionOwnsPlay = isPlaying || activePackage == preferredPackage
-    return if (canLaunch && !sessionOwnsPlay) PlayTapTarget.LAUNCH_PREFERRED_APP else PlayTapTarget.TOGGLE_SESSION
+    val hasSession = isPlaying || activePackage.isNotEmpty()
+    return when {
+        canLaunch && !sessionOwnsPlay -> PlayTapTarget.LAUNCH_PREFERRED_APP
+        !canLaunch && !hasSession -> PlayTapTarget.OPEN_MUSIC_APP_PICKER
+        else -> PlayTapTarget.TOGGLE_SESSION
+    }
 }
 
 internal fun buildPreferredAppLaunchIntent(context: Context, packageName: String?): Intent? {
@@ -45,7 +55,12 @@ internal fun buildPreferredAppLaunchIntent(context: Context, packageName: String
  * `startActivity` call inside an [androidx.glance.appwidget.action.ActionCallback], because the
  * callback runs as a background broadcast and Android blocks activity starts from there.
  */
-internal fun resolvePlayAction(media: ActiveMediaState, preferredPackage: String?, launchIntent: Intent?): Action =
+internal fun resolvePlayAction(
+    media: ActiveMediaState,
+    preferredPackage: String?,
+    launchIntent: Intent?,
+    pickerIntent: Intent
+): Action =
     when (
         resolvePlayTapTarget(
             preferredPackage = preferredPackage,
@@ -55,11 +70,19 @@ internal fun resolvePlayAction(media: ActiveMediaState, preferredPackage: String
         )
     ) {
         PlayTapTarget.LAUNCH_PREFERRED_APP -> actionStartActivity(requireNotNull(launchIntent))
+        PlayTapTarget.OPEN_MUSIC_APP_PICKER -> actionStartActivity(pickerIntent)
         PlayTapTarget.TOGGLE_SESSION -> actionRunCallback<PlayPauseAction>()
     }
+
+// Own action so the PendingIntent is not merged with the Menu button's, which differs only by extras.
+internal fun buildMusicAppPickerIntent(context: Context): Intent =
+    buildMenuIntent(context)
+        .setAction(MainActivity.ACTION_OPEN_MUSIC_APP_PICKER)
+        .putExtra(MainActivity.EXTRA_OPEN_MUSIC_APP_PICKER, true)
 
 @Composable
 internal fun rememberPlayAction(context: Context, media: ActiveMediaState, preferredPackage: String?): Action {
     val launchIntent = remember(preferredPackage) { buildPreferredAppLaunchIntent(context, preferredPackage) }
-    return resolvePlayAction(media, preferredPackage, launchIntent)
+    val pickerIntent = remember { buildMusicAppPickerIntent(context) }
+    return resolvePlayAction(media, preferredPackage, launchIntent, pickerIntent)
 }

@@ -116,4 +116,6 @@
     <string name="music_app_picker_none">None (control the active player)</string>
     <string name="music_app_picker_choose">Choose</string>
     <string name="music_app_picker_cancel">Cancel</string>
+    <string name="perm_restricted_setting_hint">If the switch is greyed out (\"Restricted setting\"), open App info, tap ⋮ (top right) → Allow restricted settings, then enable notification access again.</string>
+    <string name="perm_open_app_info">Open app info</string>
 </resources>

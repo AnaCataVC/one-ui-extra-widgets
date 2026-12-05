@@ -54,6 +54,8 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_INITIAL_TAB = "extra_initial_tab"
+        const val EXTRA_OPEN_MUSIC_APP_PICKER = "extra_open_music_app_picker"
+        const val ACTION_OPEN_MUSIC_APP_PICKER = "com.anacatavc.oneuiextrawidgets.action.OPEN_MUSIC_APP_PICKER"
         const val TAB_HOME = 0
         const val TAB_WEATHER = 1
         const val TAB_ASTROLOGY = 2
@@ -64,7 +66,12 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        val initialTab = intent?.getIntExtra(EXTRA_INITIAL_TAB, TAB_HOME) ?: TAB_HOME
+        val openMusicAppPicker = intent?.getBooleanExtra(EXTRA_OPEN_MUSIC_APP_PICKER, false) ?: false
+        val initialTab = if (openMusicAppPicker) {
+            TAB_HOME
+        } else {
+            intent?.getIntExtra(EXTRA_INITIAL_TAB, TAB_HOME) ?: TAB_HOME
+        }
 
         setContent {
             OneUiTheme {
@@ -198,12 +205,16 @@ class MainActivity : AppCompatActivity() {
                                 hasLocationPermission = hasLocationPerm,
                                 hasPhonePermission = hasPhonePerm,
                                 hasNotificationAccess = hasNotifAccess,
+                                openMusicAppPickerOnStart = openMusicAppPicker,
                                 onLanguageChange = { selectedLanguage = it },
                                 onRequestRuntimePermissions = {
                                     permissionLauncher.launch(PermissionHelper.requiredRuntimePermissions())
                                 },
                                 onOpenNotificationAccess = {
                                     PermissionHelper.openNotificationListenerSettings(this@MainActivity)
+                                },
+                                onOpenAppInfo = {
+                                    PermissionHelper.openAppDetailsSettings(this@MainActivity)
                                 }
                             )
                             TAB_WEATHER -> WeatherDetailScreen(

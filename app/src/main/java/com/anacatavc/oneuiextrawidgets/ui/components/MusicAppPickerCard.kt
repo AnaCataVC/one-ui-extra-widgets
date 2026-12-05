@@ -26,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,11 +51,12 @@ private const val APP_ICON_PX = 96
  * Global setting for the retro players' Play button: which app opens when nothing is playing.
  */
 @Composable
-fun MusicAppPickerCard() {
+fun MusicAppPickerCard(openPickerOnStart: Boolean = false) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val preferredPackage by AppPreferences.observePreferredMusicApp(context).collectAsState(initial = null)
-    var showDialog by remember { mutableStateOf(false) }
+    // rememberSaveable so dismissing the dialog sticks across rotation instead of reopening it.
+    var showDialog by rememberSaveable { mutableStateOf(openPickerOnStart) }
     val selectedLabel = preferredPackage?.let { MusicAppCatalog.appLabel(context.packageManager, it) }
 
     OneUiCard(title = stringResource(R.string.music_app_picker_title)) {

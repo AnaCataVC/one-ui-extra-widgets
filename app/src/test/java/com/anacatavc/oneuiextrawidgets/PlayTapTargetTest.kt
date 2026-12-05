@@ -10,18 +10,34 @@ class PlayTapTargetTest {
     private val spotify = "com.spotify.music"
 
     @Test
-    fun `without a preferred app Play toggles the session`() {
+    fun `without a preferred app and nothing to control Play opens the picker`() {
         assertEquals(
-            PlayTapTarget.TOGGLE_SESSION,
+            PlayTapTarget.OPEN_MUSIC_APP_PICKER,
             resolvePlayTapTarget(null, isPreferredLaunchable = false, activePackage = "", isPlaying = false)
         )
     }
 
     @Test
-    fun `a preferred app that cannot be launched falls back to toggling`() {
+    fun `without a preferred app Play toggles an existing session`() {
         assertEquals(
             PlayTapTarget.TOGGLE_SESSION,
+            resolvePlayTapTarget(null, isPreferredLaunchable = false, activePackage = spotify, isPlaying = false)
+        )
+    }
+
+    @Test
+    fun `an uninstalled preferred app opens the picker when nothing is playing`() {
+        assertEquals(
+            PlayTapTarget.OPEN_MUSIC_APP_PICKER,
             resolvePlayTapTarget(spotify, isPreferredLaunchable = false, activePackage = "", isPlaying = false)
+        )
+    }
+
+    @Test
+    fun `an uninstalled preferred app falls back to toggling an existing session`() {
+        assertEquals(
+            PlayTapTarget.TOGGLE_SESSION,
+            resolvePlayTapTarget(spotify, isPreferredLaunchable = false, activePackage = "com.other", isPlaying = true)
         )
     }
 

@@ -1,5 +1,6 @@
 package com.anacatavc.oneuiextrawidgets.ui.screens
 
+import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -33,9 +34,11 @@ fun HomeScreen(
     hasLocationPermission: Boolean,
     hasPhonePermission: Boolean,
     hasNotificationAccess: Boolean,
+    openMusicAppPickerOnStart: Boolean,
     onLanguageChange: (AppLanguage) -> Unit,
     onRequestRuntimePermissions: () -> Unit,
-    onOpenNotificationAccess: () -> Unit
+    onOpenNotificationAccess: () -> Unit,
+    onOpenAppInfo: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -57,6 +60,8 @@ fun HomeScreen(
                 isSpanish = isSpanish
             )
         }
+
+        MusicAppPickerCard(openPickerOnStart = openMusicAppPickerOnStart)
 
         // Permissions Status Card
         OneUiCard(title = stringResource(R.string.permissions_card_title)) {
@@ -80,9 +85,10 @@ fun HomeScreen(
                 isSpanish = isSpanish,
                 onGrant = onOpenNotificationAccess
             )
+            if (!hasNotificationAccess && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                RestrictedSettingHint(onOpenAppInfo = onOpenAppInfo)
+            }
         }
-
-        MusicAppPickerCard()
 
         // Available Widgets Gallery Card
         val catalogTitle = if (isSpanish) {
@@ -202,5 +208,27 @@ private fun WidgetSummaryItem(title: String, desc: String) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+    }
+}
+
+/**
+ * Android 13+ greys out notification access for apps installed from an APK ("restricted setting")
+ * until the user allows it from the app info menu; without this hint the switch just looks broken.
+ */
+@Composable
+private fun RestrictedSettingHint(onOpenAppInfo: () -> Unit) {
+    Column(modifier = Modifier.padding(top = 8.dp)) {
+        Text(
+            text = stringResource(R.string.perm_restricted_setting_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        FilledTonalButton(onClick = onOpenAppInfo) {
+            Text(
+                text = stringResource(R.string.perm_open_app_info),
+                style = MaterialTheme.typography.labelMedium
+            )
+        }
     }
 }

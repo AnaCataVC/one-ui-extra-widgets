@@ -116,4 +116,6 @@
     <string name="music_app_picker_none">Ninguna (controlar el reproductor activo)</string>
     <string name="music_app_picker_choose">Elegir</string>
     <string name="music_app_picker_cancel">Cancelar</string>
+    <string name="perm_restricted_setting_hint">Si el interruptor aparece bloqueado (\"Ajuste restringido\"), abre Info de la app, toca ⋮ (arriba a la derecha) → Permitir ajustes restringidos y vuelve a activar el acceso a notificaciones.</string>
+    <string name="perm_open_app_info">Abrir info de la app</string>
 </resources>
