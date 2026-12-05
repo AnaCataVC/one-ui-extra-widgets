@@ -17,6 +17,7 @@ import androidx.glance.GlanceModifier
 import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalSize
+import androidx.glance.action.Action
 import androidx.glance.action.ActionParameters
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
@@ -53,6 +54,7 @@ import com.anacatavc.oneuiextrawidgets.data.media.ActiveMediaState
 import com.anacatavc.oneuiextrawidgets.data.media.MediaNotificationListener
 import com.anacatavc.oneuiextrawidgets.data.media.TransportCommand
 import com.anacatavc.oneuiextrawidgets.data.media.formatMediaTime
+import com.anacatavc.oneuiextrawidgets.data.preferences.AppPreferences
 import com.anacatavc.oneuiextrawidgets.data.preferences.WidgetFontScaleMode
 import com.anacatavc.oneuiextrawidgets.utils.LocaleHelper
 import com.anacatavc.oneuiextrawidgets.utils.WidgetCanvasRenderer
@@ -152,10 +154,14 @@ class IpodClassicWidget : GlanceAppWidget() {
         val isDark = OneUiGlanceTokens.isNightModeActive(context)
         val isSpanish = LocaleHelper.isSpanishActive()
         val menuIntent = buildMenuIntent(context)
+        val preferredAppFlow = AppPreferences.observePreferredMusicApp(context)
+        val initialPreferredApp = preferredAppFlow.first()
         val notifSettingsIntent = buildNotificationAccessIntent()
 
         provideContent {
             val media by MediaNotificationListener.mediaState.collectAsState()
+            val preferredApp by preferredAppFlow.collectAsState(initial = initialPreferredApp)
+            val playAction = rememberPlayAction(context, media, preferredApp)
             val opacityPct by opacityFlow.collectAsState(initial = initialOpacity)
             val fontScaleMode by fontScaleFlow.collectAsState(initial = initialFontScale)
             val wheelBitmap = remember(isDark, media.isPlaying) {
@@ -204,7 +210,8 @@ class IpodClassicWidget : GlanceAppWidget() {
                         wheelSizeDp = layout.wheelSizeDp,
                         isPlaying = media.isPlaying,
                         isSpanish = isSpanish,
-                        menuIntent = menuIntent
+                        menuIntent = menuIntent,
+                        playAction = playAction
                     )
                 }
             } else {
@@ -236,7 +243,8 @@ class IpodClassicWidget : GlanceAppWidget() {
                         wheelSizeDp = layout.wheelSizeDp,
                         isPlaying = media.isPlaying,
                         isSpanish = isSpanish,
-                        menuIntent = menuIntent
+                        menuIntent = menuIntent,
+                        playAction = playAction
                     )
 
                     Spacer(modifier = GlanceModifier.defaultWeight())
@@ -398,7 +406,8 @@ private fun IpodClickWheel(
     wheelSizeDp: Float,
     isPlaying: Boolean,
     isSpanish: Boolean,
-    menuIntent: Intent
+    menuIntent: Intent,
+    playAction: Action
 ) {
     val playPauseLabel = if (isPlaying) {
         if (isSpanish) "Pausar" else "Pause"
@@ -454,7 +463,7 @@ private fun IpodClickWheel(
                         .semantics {
                             contentDescription = playPauseLabel
                         }
-                        .clickable(actionRunCallback<PlayPauseAction>())
+                        .clickable(playAction)
                 ) {
                     Spacer(modifier = GlanceModifier.fillMaxSize())
                 }
@@ -479,7 +488,7 @@ private fun IpodClickWheel(
                     .semantics {
                         contentDescription = playPauseLabel
                     }
-                    .clickable(actionRunCallback<PlayPauseAction>())
+                    .clickable(playAction)
             ) {
                 Spacer(modifier = GlanceModifier.fillMaxSize())
             }
@@ -573,10 +582,14 @@ class RetroMp3Widget : GlanceAppWidget() {
         val initialFontScale = fontScaleFlow.first()
         val isSpanish = LocaleHelper.isSpanishActive()
         val menuIntent = buildMenuIntent(context)
+        val preferredAppFlow = AppPreferences.observePreferredMusicApp(context)
+        val initialPreferredApp = preferredAppFlow.first()
         val notifSettingsIntent = buildNotificationAccessIntent()
 
         provideContent {
             val media by MediaNotificationListener.mediaState.collectAsState()
+            val preferredApp by preferredAppFlow.collectAsState(initial = initialPreferredApp)
+            val playAction = rememberPlayAction(context, media, preferredApp)
             val opacityPct by opacityFlow.collectAsState(initial = initialOpacity)
             val fontScaleMode by fontScaleFlow.collectAsState(initial = initialFontScale)
             val shellBg = OneUiGlanceTokens.retroMp3ShellSurface(opacityPct)
@@ -650,7 +663,7 @@ class RetroMp3Widget : GlanceAppWidget() {
                         Mp3SilverButton(
                             iconRes = playPauseIcon,
                             a11yLabel = playPauseA11y,
-                            action = actionRunCallback<PlayPauseAction>(),
+                            action = playAction,
                             sizeDp = layout.buttonSizeDp,
                             isPrimary = true
                         )
@@ -700,7 +713,7 @@ class RetroMp3Widget : GlanceAppWidget() {
                             Mp3SilverButton(
                                 iconRes = playPauseIcon,
                                 a11yLabel = playPauseA11y,
-                                action = actionRunCallback<PlayPauseAction>(),
+                                action = playAction,
                                 sizeDp = layout.buttonSizeDp,
                                 isPrimary = true
                             )
@@ -986,10 +999,14 @@ class DiscmanWidget : GlanceAppWidget() {
         val isDark = OneUiGlanceTokens.isNightModeActive(context)
         val isSpanish = LocaleHelper.isSpanishActive()
         val menuIntent = buildMenuIntent(context)
+        val preferredAppFlow = AppPreferences.observePreferredMusicApp(context)
+        val initialPreferredApp = preferredAppFlow.first()
         val notifSettingsIntent = buildNotificationAccessIntent()
 
         provideContent {
             val media by MediaNotificationListener.mediaState.collectAsState()
+            val preferredApp by preferredAppFlow.collectAsState(initial = initialPreferredApp)
+            val playAction = rememberPlayAction(context, media, preferredApp)
             val opacityPct by opacityFlow.collectAsState(initial = initialOpacity)
             val fontScaleMode by fontScaleFlow.collectAsState(initial = initialFontScale)
             val discmanBitmap = remember(isDark, opacityPct) {
@@ -1124,7 +1141,7 @@ class DiscmanWidget : GlanceAppWidget() {
                             DiscmanPillButton(
                                 iconRes = playPauseIcon,
                                 a11yLabel = playPauseA11y,
-                                action = actionRunCallback<PlayPauseAction>(),
+                                action = playAction,
                                 sizeDp = layout.buttonSizeDp,
                                 isPrimary = true
                             )
@@ -1200,9 +1217,7 @@ object RetroMusicWidgetUpdater {
         IpodClassicWidget(),
         RetroMp3Widget(),
         DiscmanWidget(),
-        CassetteWalkmanWidget(),
-        VinylTurntableWidget(),
-        MiniDiscWidget()
+        CassetteWalkmanWidget()
     )
 
     suspend fun hasAnyMusicWidgets(context: Context): Boolean {

@@ -18,12 +18,8 @@ import com.anacatavc.oneuiextrawidgets.widgets.music.DiscmanWidget
 import com.anacatavc.oneuiextrawidgets.widgets.music.DiscmanWidgetReceiver
 import com.anacatavc.oneuiextrawidgets.widgets.music.IpodClassicWidget
 import com.anacatavc.oneuiextrawidgets.widgets.music.IpodClassicWidgetReceiver
-import com.anacatavc.oneuiextrawidgets.widgets.music.MiniDiscWidget
-import com.anacatavc.oneuiextrawidgets.widgets.music.MiniDiscWidgetReceiver
 import com.anacatavc.oneuiextrawidgets.widgets.music.RetroMp3Widget
 import com.anacatavc.oneuiextrawidgets.widgets.music.RetroMp3WidgetReceiver
-import com.anacatavc.oneuiextrawidgets.widgets.music.VinylTurntableWidget
-import com.anacatavc.oneuiextrawidgets.widgets.music.VinylTurntableWidgetReceiver
 import com.anacatavc.oneuiextrawidgets.widgets.network.OneUiNetworkWidget
 import com.anacatavc.oneuiextrawidgets.widgets.network.OneUiNetworkWidgetReceiver
 import com.anacatavc.oneuiextrawidgets.widgets.weather.OneUiAqiWidget
@@ -77,8 +73,6 @@ object WidgetInstanceHelper {
         RetroMp3WidgetReceiver::class.java.name -> RetroMp3Widget()
         DiscmanWidgetReceiver::class.java.name -> DiscmanWidget()
         CassetteWalkmanWidgetReceiver::class.java.name -> CassetteWalkmanWidget()
-        VinylTurntableWidgetReceiver::class.java.name -> VinylTurntableWidget()
-        MiniDiscWidgetReceiver::class.java.name -> MiniDiscWidget()
         OneUiNetworkWidgetReceiver::class.java.name -> OneUiNetworkWidget()
         OneUiBatteryThermalWidgetReceiver::class.java.name -> OneUiBatteryThermalWidget()
         else -> null

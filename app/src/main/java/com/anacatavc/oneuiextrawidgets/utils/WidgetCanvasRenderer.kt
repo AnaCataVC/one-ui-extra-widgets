@@ -18,7 +18,7 @@ import kotlin.math.sin
  * Renders custom Canvas Bitmaps for Jetpack Glance widgets:
  * - Accurate Lunar Phase sphere with waxing/waning terminator curve
  * - One UI 7 Rain, AQI, UV, Sun Arc, Stargazing, and Battery Thermal radial gauges
- * - Retro music player hardware graphics (iPod, Discman, Cassette, Vinyl, MiniDisc)
+ * - Retro music player hardware graphics (iPod, Discman, Cassette)
  */
 object WidgetCanvasRenderer {
 
@@ -348,40 +348,6 @@ object WidgetCanvasRenderer {
         isPlaying = isPlaying,
         opacityPct = opacityPct,
         rotationPhaseDeg = rotationPhaseDeg
-    )
-
-    /**
-     * Renders a Braun / Dieter Rams vinyl turntable platter, stroboscopic speed rim,
-     * micro-grooved LP disc with rotating circular-clipped album art, pitch slider, and S-shaped tonearm.
-     */
-    fun renderVinylTurntableBitmap(
-        albumArt: Bitmap?,
-        progressFraction: Float,
-        sizePx: Int = 320,
-        isDarkTheme: Boolean = true,
-        isPlaying: Boolean = false,
-        rotationPhaseDeg: Float = progressFraction * 360f
-    ): Bitmap = MusicCanvasRenderer.renderVinylTurntableBitmap(
-        albumArt = albumArt,
-        progressFraction = progressFraction,
-        sizePx = sizePx,
-        isDarkTheme = isDarkTheme,
-        isPlaying = isPlaying,
-        rotationPhaseDeg = rotationPhaseDeg
-    )
-
-    /**
-     * Renders a square Sony-style MiniDisc cartridge badge with smoky window,
-     * iridescent magneto-optical disc, clamping hub, and brushed silver shutter.
-     */
-    fun renderMiniDiscBadgeBitmap(
-        sizePx: Int = 128,
-        isDarkTheme: Boolean = true,
-        isPlaying: Boolean = false
-    ): Bitmap = MusicCanvasRenderer.renderMiniDiscBadgeBitmap(
-        sizePx = sizePx,
-        isDarkTheme = isDarkTheme,
-        isPlaying = isPlaying
     )
 
     /**

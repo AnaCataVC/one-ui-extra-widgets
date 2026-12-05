@@ -3,15 +3,11 @@ package com.anacatavc.oneuiextrawidgets
 import com.anacatavc.oneuiextrawidgets.data.media.formatMediaTime
 import com.anacatavc.oneuiextrawidgets.widgets.music.CassetteLayoutMode
 import com.anacatavc.oneuiextrawidgets.widgets.music.IpodLayoutMode
-import com.anacatavc.oneuiextrawidgets.widgets.music.MiniDiscLayoutMode
 import com.anacatavc.oneuiextrawidgets.widgets.music.RetroMp3LayoutMode
-import com.anacatavc.oneuiextrawidgets.widgets.music.VinylLayoutMode
 import com.anacatavc.oneuiextrawidgets.widgets.music.calculateCassetteLayout
 import com.anacatavc.oneuiextrawidgets.widgets.music.calculateDiscmanLayout
 import com.anacatavc.oneuiextrawidgets.widgets.music.calculateIpodLayout
-import com.anacatavc.oneuiextrawidgets.widgets.music.calculateMiniDiscLayout
 import com.anacatavc.oneuiextrawidgets.widgets.music.calculateMp3Layout
-import com.anacatavc.oneuiextrawidgets.widgets.music.calculateVinylLayout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -105,35 +101,30 @@ class IpodLayoutSpecTest {
     }
 
     @Test
-    fun `vinyl turntable preserves square platter and ergonomic buttons across modes`() {
-        val compact = calculateVinylLayout(widthDp = 160f, heightDp = 160f)
-        val tall = calculateVinylLayout(widthDp = 165f, heightDp = 320f)
-        val wide = calculateVinylLayout(widthDp = 330f, heightDp = 160f)
-
-        assertEquals(VinylLayoutMode.COMPACT, compact.mode)
-        assertEquals(VinylLayoutMode.TALL, tall.mode)
-        assertEquals(VinylLayoutMode.WIDE, wide.mode)
-        assertTrue(tall.platterSizeDp > compact.platterSizeDp)
-        assertTrue(wide.platterSizeDp in 88f..184f)
-        assertTrue(compact.buttonSizeDp > compact.sideButtonSizeDp)
+    fun `cassette walkman keeps transport keys at least 24dp and inside their column`() {
+        val sizes = listOf(
+            140f to 140f, 160f to 160f, 165f to 320f, 250f to 180f, 280f to 170f, 300f to 160f, 330f to 160f
+        )
+        sizes.forEach { (w, h) ->
+            val spec = calculateCassetteLayout(widthDp = w, heightDp = h)
+            val innerW = w - spec.shellPaddingDp * 2f
+            val columnW = if (spec.mode == CassetteLayoutMode.WIDE) innerW - spec.deckWidthDp - 8f - 10f else innerW
+            val rowW = spec.buttonSizeDp + spec.sideButtonSizeDp * 3f + 18f
+            assertTrue("side key at ${w}x$h", spec.sideButtonSizeDp >= 24f)
+            assertTrue("play key at ${w}x$h", spec.buttonSizeDp >= 28f)
+            assertTrue("row $rowW fits $columnW at ${w}x$h", rowW <= columnW + 0.01f)
+        }
     }
 
     @Test
-    fun `minidisc switches cleanly between PILL and STACKED modes`() {
-        val widePill = calculateMiniDiscLayout(widthDp = 310f, heightDp = 82f)
-        val narrowPill = calculateMiniDiscLayout(widthDp = 190f, heightDp = 82f)
-        val stacked = calculateMiniDiscLayout(widthDp = 180f, heightDp = 165f)
-
-        assertEquals(MiniDiscLayoutMode.PILL, widePill.mode)
-        assertTrue(widePill.showDiscBadge)
-        assertTrue(widePill.showSpectrum)
-
-        assertEquals(MiniDiscLayoutMode.PILL, narrowPill.mode)
-        assertFalse(narrowPill.showDiscBadge)
-        assertFalse(narrowPill.showSpectrum)
-
-        assertEquals(MiniDiscLayoutMode.STACKED, stacked.mode)
-        assertTrue(stacked.showDiscBadge)
-        assertTrue(stacked.buttonSizeDp > stacked.sideButtonSizeDp)
+    fun `cassette walkman default 2x2 stacks deck, J-card and keys without clipping`() {
+        // 2x2 cells on Pixel/One UI launchers measure roughly 160-185dp wide by 170-210dp tall.
+        listOf(160f to 170f, 180f to 204f, 185f to 210f).forEach { (w, h) ->
+            val spec = calculateCassetteLayout(widthDp = w, heightDp = h)
+            val innerH = h - spec.shellPaddingDp * 2f
+            val stackH = spec.deckHeightDp + 8f + 66f + spec.buttonSizeDp
+            assertEquals(CassetteLayoutMode.COMPACT, spec.mode)
+            assertTrue("stack $stackH fits $innerH at ${w}x$h", stackH <= innerH)
+        }
     }
 }

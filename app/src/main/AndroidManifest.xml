@@ -16,6 +16,21 @@
         android:name="android.permission.NEARBY_WIFI_DEVICES"
         android:usesPermissionFlags="neverForLocation" />
 
+    <!-- Package visibility for the Play button's music app picker (Android 11+) -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.media.browse.MediaBrowserService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.APP_MUSIC" />
+        </intent>
+    </queries>
+
     <application
         android:name=".OneUiWidgetsApp"
         android:allowBackup="false"
@@ -227,33 +242,7 @@
                 android:resource="@xml/widget_music_cassette_info" />
         </receiver>
 
-        <!-- 7. Retro Music Widget: Minimalist Vinyl Turntable -->
-        <receiver
-            android:name=".widgets.music.VinylTurntableWidgetReceiver"
-            android:exported="true"
-            android:label="@string/widget_music_vinyl_title">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_music_vinyl_info" />
-        </receiver>
-
-        <!-- 8. Retro Music Widget: 2000s MiniDisc Hi-MD -->
-        <receiver
-            android:name=".widgets.music.MiniDiscWidgetReceiver"
-            android:exported="true"
-            android:label="@string/widget_music_minidisc_title">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_music_minidisc_info" />
-        </receiver>
-
-        <!-- 9. 5G & Wi-Fi Network Quality Widget -->
+        <!-- 7. 5G & Wi-Fi Network Quality Widget -->
         <receiver
             android:name=".widgets.network.OneUiNetworkWidgetReceiver"
             android:exported="true"
@@ -266,7 +255,7 @@
                 android:resource="@xml/widget_network_info" />
         </receiver>
 
-        <!-- 10. Battery Thermal & Electrical Health Widget -->
+        <!-- 8. Battery Thermal & Electrical Health Widget -->
         <receiver
             android:name=".widgets.battery.OneUiBatteryThermalWidgetReceiver"
             android:exported="true"

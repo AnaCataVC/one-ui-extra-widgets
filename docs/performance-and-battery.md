@@ -6,7 +6,7 @@
 - **`MediaNotificationListener`** (`data/media/MediaNotificationListener.kt`) tracks active `MediaController` sessions via system callbacks (`OnActiveSessionsChangedListener`, `MediaController.Callback`) and filters `NotificationListenerService` events strictly to media notifications.
 - **Screen-off pause:** A lightweight `BroadcastReceiver` listens for `Intent.ACTION_SCREEN_OFF` and `Intent.ACTION_SCREEN_ON`, alongside `PowerManager.isInteractive` checks inside `syncProgressTicker`. When the display is off, the 3-second progress ticker is cancelled immediately, resulting in zero wakeups and zero Binder `RemoteViews` dispatches during background audio playback.
 - **Active widget check:** Before starting the ticker, `RetroMusicWidgetUpdater.hasAnyMusicWidgets(context)` verifies that at least one retro music widget is placed on the home screen.
-- **Quantized Canvas Bitmaps:** `CassetteWalkmanWidget` and `VinylTurntableWidget` quantize playback progress via `quantizeProgressForCanvas()` (20 discrete steps, 5% increments) inside `remember(...)` keys, preventing unnecessary `320px–360px` `ARGB_8888` `Bitmap` allocations and Binder transfers on every 3-second tick.
+- **Quantized Canvas Bitmaps:** `CassetteWalkmanWidget` quantizes playback progress via `quantizeProgressForCanvas()` (20 discrete steps, 5% increments) inside `remember(...)` keys, preventing unnecessary `320px–360px` `ARGB_8888` `Bitmap` allocations and Binder transfers on every 3-second tick.
 - **Album art caching:** `resolveSquareAlbumArt()` scales artwork once to `160x160` px, recycles intermediate bitmaps, and caches by `System.identityHashCode`.
 
 ## 2. Offline Ephemeris & Memoized Glance Composition

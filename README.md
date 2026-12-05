@@ -20,7 +20,7 @@
 
 ## Project Description
 
-**One UI Extra Widgets** expands the Samsung Galaxy home screen experience with sixteen customizable, battery-efficient widgets crafted around **Samsung One UI** design tokens (`26dp` squircle-like corner radii, adaptive day/night translucent surfaces, and ergonomic one-handed viewing headers). While tuned specifically for the **Samsung Galaxy A55 5G** (`1080×2340` Super AMOLED, **One UI 8.5 / Android 16**) and **Samsung Galaxy Z Flip 8** (`One UI 9 / Android 17`, including native **FlexWindow** cover-screen `sub_screen` support for Discman, Astrology, and Combined Weather), the suite relies on standard Android Jetpack APIs (`minSdk = 26`, `targetSdk = 36`) so it runs seamlessly on any modern Android device without root or system privileges.
+**One UI Extra Widgets** expands the Samsung Galaxy home screen experience with fourteen customizable, battery-efficient widgets crafted around **Samsung One UI** design tokens (`26dp` squircle-like corner radii, adaptive day/night translucent surfaces, and ergonomic one-handed viewing headers). While tuned specifically for the **Samsung Galaxy A55 5G** (`1080×2340` Super AMOLED, **One UI 8.5 / Android 16**) and **Samsung Galaxy Z Flip 8** (`One UI 9 / Android 17`, including native **FlexWindow** cover-screen `sub_screen` support for Discman, Astrology, and Combined Weather), the suite relies on standard Android Jetpack APIs (`minSdk = 26`, `targetSdk = 36`) so it runs seamlessly on any modern Android device without root or system privileges.
 
 ### Key Features
 
@@ -34,14 +34,12 @@
   6. *Night Sky & Stargazing Index (`OneUiStargazingWidget`)*: Crosses Open-Meteo `cloud_cover` with offline lunar darkness to score night-sky clarity (`0–100%`) and highlight naked-eye planets above the local horizon.
   7. *Combined Environmental Overview (`OneUiWeatherOverviewWidget`)*: 4-in-1 `2×2` / `4×1` / `4×2` & FlexWindow card combining Rain Probability, European AQI, Solar UV Index, and Scientific Lunar Illumination in a single glanceable surface.
 - **100% Offline Astrology: Transits & Retrogrades Widget (`OneUiAstrologyWidget`)** ([full specs](docs/astrology-widget.md) · [ephemeris engine](docs/astrology-engine.md)): Powered locally by `Astronomy Engine` (`io.github.cosinekitty:astronomy`) with zero network calls. Computes apparent geocentric ecliptic longitudes ($\lambda$) and daily angular velocities ($d\lambda/dt$) to display a `Canvas` orbital Mercury emblem, the current **Sun Sign**, daily **Moon Zodiac Transit**, and a 5-planet strip showing whether **Mercury, Venus, Mars, Jupiter, or Saturn** are **Direct**, **Retrograde** ($d\lambda/dt < 0$), or in **Pre/Post-Retrograde Shadow** (without duplicating lunar phase illumination, which lives in `OneUiMoonPhaseWidget`).
-- **6 Retro Music Players — iPod Classic, 2000s USB MP3, Circular CD Discman, Cassette Walkman, Vinyl Turntable & MiniDisc** ([full specs](docs/retro-music-widgets.md)):
+- **4 Retro Music Players — iPod Classic, 2000s USB MP3, Circular CD Discman & Cassette Walkman** ([full specs](docs/retro-music-widgets.md)):
   1. *iPod Classic (`IpodClassicWidget`)*: Responsive `SizeMode.Exact` layout with album art, One UI progress bar with timestamps (`0:00`), a 5-zone `Canvas` Click Wheel with a dynamic Play/Pause center button, and device model fallback.
   2. *2000s USB MP3 Stick (`RetroMp3Widget`)*: Indigo-cobalt `4×1` One UI stick with right-side USB cap and lanyard slot, ergonomic circular controls, high-contrast dark display with gold labels, cyan track hierarchy, 5-bar equalizer, and progress bar that stacks cleanly when resized vertically.
   3. *Circular CD Discman (`DiscmanWidget`)*: 1:1 circular matte-graphite Discman with metallic rim, top-right latch accent, bottom speaker grille, **cyan** backlit LCD (track + `00:00` timestamp + battery indicator without album art), and an ergonomic 4-button control row.
-  4. *80s/90s Cassette Walkman (`CassetteWalkmanWidget`)*: Gunmetal Walkman shell with a `Canvas` smoky cassette window, continuously rotating 6-tooth reels whose wound tape radii track playback progress (`0%–100%`), guide rollers, taut tape path, 6-segment VU LED peak meter, Type II CrO2 label readout, 3-digit counter, and 4 tactile transport keys.
-  5. *Minimalist Vinyl Turntable (`VinylTurntableWidget`)*: Braun/Dieter Rams-inspired satin turntable with rotary speed selector, vertical pitch fader, stroboscopic platter with glowing strobe prism, micro-grooved black LP with dynamic anisotropic sheen, continuously spinning circular album label art, articulated tonearm with finger-lift hook, and Hi-Fi spectrum bars.
-  6. *2000s MiniDisc Hi-MD (`MiniDiscWidget`)*: Brushed slate-blue Hi-MD stick (`4×1` / `STACKED`) with an iridescent `Canvas` MiniDisc cartridge window, electroluminescent `HI-MD • ATRAC DSP` bezel, spectrum bars, and silver jog controls.
-  - All six widgets include One UI `previewLayout` XML previews and synchronize with **Spotify, YouTube Music, Apple Music, Samsung Music, Tidal**, and any active Android `MediaSession` (with `AudioManager` media-key fallback).
+  4. *80s/90s Cassette Walkman (`CassetteWalkmanWidget`)*: Gunmetal Walkman shell with a `Canvas` smoky cassette window, continuously rotating 6-tooth reels whose wound tape radii track playback progress (`0%–100%`), guide rollers, taut tape path, 6-segment VU LED peak meter, 3-digit counter, dark player door, a J-card with album art, progress and playback state, and 4 tactile transport keys.
+  - All four widgets include One UI `previewLayout` XML previews and synchronize with **Spotify, YouTube Music, Apple Music, Samsung Music, Tidal**, and any active Android `MediaSession` (with `AudioManager` media-key fallback). A *Music app for Play* setting on the Home tab picks the app that Play opens when nothing is playing.
 - **5G NR, Wi-Fi 6 & Battery Thermal Hardware Diagnostics (`OneUiNetworkWidget` & `OneUiBatteryThermalWidget`)** ([full specs](docs/network-widget.md)):
   1. *5G NR & Wi-Fi 6 Network Quality (`OneUiNetworkWidget`)*: Defaults to a `2×2` One UI card (`SizeMode.Exact`) adapting across `2×1`/`4×1` pills and `4×2` dashboards, rendering semantic color-coded `Canvas` signal badges for `5G NR` / `4G LTE` (`dBm`, carrier) and Wi-Fi (`Mbps`, band, `RSSI`, `SSID`).
   2. *Battery Thermal & Electrical Health (`OneUiBatteryThermalWidget`)*: 100% offline `BatteryManager` monitor requiring zero extra permissions, featuring a `270°` color-coded thermal gauge (`°C`) alongside live voltage (`mV`), current (`mA`), estimated power (`W`), and charging source (`USB PD / AC / USB / Wireless`).
@@ -56,9 +54,9 @@ One UI Extra Widgets enforces a clear separation between Jetpack Glance widget s
 ```mermaid
 flowchart TD
     subgraph UI ["Presentation Layer (Jetpack Glance & Compose)"]
-        GlanceWidgets["Jetpack Glance Widgets<br/>(6 Weather/Astronomy, Astrology, 6 Retro Music, 5G/Wi-Fi, Battery)"]
+        GlanceWidgets["Jetpack Glance Widgets<br/>(6 Weather/Astronomy, Astrology, 4 Retro Music, 5G/Wi-Fi, Battery)"]
         ComposeApp["One UI Detail Screens<br/>(HomeScreen, WeatherDetailScreen, AstrologyDetailScreen, NetworkDetailScreen)"]
-        CanvasRenderer["WidgetCanvasRenderer & MusicCanvasRenderer<br/>(Gauges, Sun Arc, Stargazing, Moon, iPod, Cassette, Vinyl, MiniDisc, Discman)"]
+        CanvasRenderer["WidgetCanvasRenderer & MusicCanvasRenderer<br/>(Gauges, Sun Arc, Stargazing, Moon, iPod, Cassette, Discman)"]
     end
 
     subgraph Data ["Data & Platform Services"]
@@ -84,12 +82,12 @@ flowchart TD
 
 | Component / Package | Responsibility |
 | :--- | :--- |
-| **`widgets/`** | 100% Jetpack Glance widget implementations (`OneUiRainWidget`, `OneUiAqiWidget`, `OneUiUvWidget`, `OneUiMoonPhaseWidget`, `OneUiSunArcWidget`, `OneUiStargazingWidget`, `WeatherRefreshWorker`, `OneUiAstrologyWidget`, `IpodClassicWidget`, `RetroMp3Widget`, `DiscmanWidget`, `CassetteWalkmanWidget`, `VinylTurntableWidget`, `MiniDiscWidget`, `OneUiNetworkWidget`, `OneUiBatteryThermalWidget`) and `OneUiGlanceTokens` (`26dp` corner radius, day/night adaptive surfaces). |
-| **`ui/`** | Jetpack Compose Material 3 companion application styled after Samsung One UI, providing widget catalog overview, permission onboarding, language selector, and deep-linked detail screens. |
+| **`widgets/`** | 100% Jetpack Glance widget implementations (`OneUiRainWidget`, `OneUiAqiWidget`, `OneUiUvWidget`, `OneUiMoonPhaseWidget`, `OneUiSunArcWidget`, `OneUiStargazingWidget`, `WeatherRefreshWorker`, `OneUiAstrologyWidget`, `IpodClassicWidget`, `RetroMp3Widget`, `DiscmanWidget`, `CassetteWalkmanWidget`, `OneUiNetworkWidget`, `OneUiBatteryThermalWidget`) and `OneUiGlanceTokens` (`26dp` corner radius, day/night adaptive surfaces). |
+| **`ui/`** | Jetpack Compose Material 3 companion application styled after Samsung One UI, providing widget catalog overview, permission onboarding, language selector, the *Music app for Play* picker (`MusicAppPickerCard`), and deep-linked detail screens. |
 | **`data/astrology/`** | Pure-computation `AstrologyEngine` calculating tropical zodiac positions, lunar phase angles, planetary retrograde/shadow states, solar arc / Golden Hour times, and stargazing clarity offline. |
 | **`data/weather/`** | `OpenMeteoClient` HTTP client fetching real-time forecast, precipitation probability, cloud cover, UV index, and European AQI metrics. |
-| **`data/preferences/`** | `AppPreferences` `DataStore` cache persisting weather, location, and widget configuration state. |
-| **`data/media/`** | `MediaNotificationListener` bridging active system `MediaController` sessions and dispatching transport controls (`play`, `pause`, `skipToNext`, `skipToPrevious`). |
+| **`data/preferences/`** | `AppPreferences` `DataStore` cache persisting weather, location, widget configuration, and the preferred music app for the Play button. |
+| **`data/media/`** | `MediaNotificationListener` bridging active system `MediaController` sessions and dispatching transport controls (`play`, `pause`, `skipToNext`, `skipToPrevious`), plus `MusicAppCatalog` listing launchable apps (music players first) for the Play button picker. |
 | **`data/network/`** | `NetworkQualityMonitor` extracting 5G NR / LTE `dBm` and Wi-Fi 6 `Mbps`, frequency band, and `RSSI` metrics. |
 | **`data/battery/`** | `BatteryThermalMonitor` reading live battery temperature (`°C`), voltage (`mV`), current (`mA`), power (`W`), and charging source offline without extra permissions. |
 | **`utils/`** | Centralized `WidgetCanvasRenderer`, `MusicCanvasRenderer`, `AstrologyCanvasRenderer`, `LocaleHelper`, and `PermissionHelper` shared across widgets and activities with zero code duplication. |

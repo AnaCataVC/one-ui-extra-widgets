@@ -2,7 +2,6 @@ package com.anacatavc.oneuiextrawidgets
 
 import com.anacatavc.oneuiextrawidgets.widgets.music.computeEqualizerBarHeights
 import com.anacatavc.oneuiextrawidgets.widgets.music.computePlaybackRotationPhaseDeg
-import com.anacatavc.oneuiextrawidgets.widgets.music.computeVuMeterActiveSegments
 import com.anacatavc.oneuiextrawidgets.widgets.music.quantizeProgressForCanvas
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -87,19 +86,5 @@ class MusicProgressSpecTest {
         assertTrue(step3 in 0f..360f)
         assertNotEquals(step1, step2)
         assertNotEquals(step2, step3)
-    }
-
-    @Test
-    fun `computeVuMeterActiveSegments stays at 1 when paused and oscillates when playing`() {
-        val pausedA = computeVuMeterActiveSegments(positionMs = 1_000L, isPlaying = false, segmentCount = 5)
-        val pausedB = computeVuMeterActiveSegments(positionMs = 9_000L, isPlaying = false, segmentCount = 5)
-        val samples = (0..10).map { idx ->
-            computeVuMeterActiveSegments(positionMs = idx * 1_500L, isPlaying = true, segmentCount = 5)
-        }
-
-        assertEquals(1, pausedA)
-        assertEquals(1, pausedB)
-        assertTrue(samples.all { it in 2..5 })
-        assertTrue(samples.toSet().size >= 2)
     }
 }

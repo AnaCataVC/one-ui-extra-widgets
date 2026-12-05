@@ -21,6 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.anacatavc.oneuiextrawidgets.R
 import com.anacatavc.oneuiextrawidgets.ui.components.LanguageSelectorRow
+import com.anacatavc.oneuiextrawidgets.ui.components.MusicAppPickerCard
 import com.anacatavc.oneuiextrawidgets.ui.components.OneUiCard
 import com.anacatavc.oneuiextrawidgets.ui.components.OneUiHeader
 import com.anacatavc.oneuiextrawidgets.utils.AppLanguage
@@ -81,11 +82,13 @@ fun HomeScreen(
             )
         }
 
+        MusicAppPickerCard()
+
         // Available Widgets Gallery Card
         val catalogTitle = if (isSpanish) {
-            "Catálogo de Widgets One UI (16 incluidos)"
+            "Catálogo de Widgets One UI (14 incluidos)"
         } else {
-            "One UI Widget Catalog (16 included)"
+            "One UI Widget Catalog (14 included)"
         }
         OneUiCard(title = catalogTitle) {
             WidgetSummaryItem(
@@ -135,14 +138,6 @@ fun HomeScreen(
             WidgetSummaryItem(
                 title = stringResource(R.string.widget_music_cassette_title),
                 desc = stringResource(R.string.widget_music_cassette_desc)
-            )
-            WidgetSummaryItem(
-                title = stringResource(R.string.widget_music_vinyl_title),
-                desc = stringResource(R.string.widget_music_vinyl_desc)
-            )
-            WidgetSummaryItem(
-                title = stringResource(R.string.widget_music_minidisc_title),
-                desc = stringResource(R.string.widget_music_minidisc_desc)
             )
             WidgetSummaryItem(
                 title = stringResource(R.string.widget_network_title),

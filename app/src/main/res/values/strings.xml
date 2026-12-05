@@ -18,7 +18,7 @@
     <!-- Permissions -->
     <string name="permissions_card_title">Permissions &amp; Access</string>
     <string name="perm_location_desc">Location for local Weather, AQI &amp; Wi-Fi SSID</string>
-    <string name="perm_notification_desc">Notification Access for Retro Music widgets (iPod, Walkman, Vinyl, MiniDisc)</string>
+    <string name="perm_notification_desc">Notification Access for Retro Music widgets (iPod, MP3, Discman, Walkman)</string>
     <string name="perm_phone_desc">Phone State for 5G NR / LTE signal dBm</string>
     <string name="btn_grant">Grant</string>
     <string name="status_granted">Active</string>
@@ -80,10 +80,6 @@
     <string name="widget_music_discman_desc">Spinning CD player with ESP Anti-Shock aesthetic</string>
     <string name="widget_music_cassette_title">Retro Music: Cassette Walkman</string>
     <string name="widget_music_cassette_desc">80s/90s transparent cassette deck with dynamic tape reels &amp; physical transport keys</string>
-    <string name="widget_music_vinyl_title">Retro Music: Vinyl Turntable</string>
-    <string name="widget_music_vinyl_desc">Minimalist turntable with micro-grooved LP, album label art &amp; tracking tonearm</string>
-    <string name="widget_music_minidisc_title">Retro Music: MiniDisc Hi-MD</string>
-    <string name="widget_music_minidisc_desc">2000s electroluminescent Hi-MD player with ATRAC spectrum readout &amp; jog controls</string>
     <string name="music_no_track">No active music session</string>
     <string name="music_tap_to_play">Play music in any app to sync</string>
 
@@ -115,4 +111,9 @@
     <string name="widget_config_font_system">System</string>
     <string name="widget_config_font_compact">Compact</string>
     <string name="widget_config_font_large">Large</string>
+    <string name="music_app_picker_title">Music app for Play</string>
+    <string name="music_app_picker_desc">When nothing is playing, the Play button of the iPod, MP3, Discman and Walkman widgets opens this app. While music plays, Play works as Pause.</string>
+    <string name="music_app_picker_none">None (control the active player)</string>
+    <string name="music_app_picker_choose">Choose</string>
+    <string name="music_app_picker_cancel">Cancel</string>
 </resources>

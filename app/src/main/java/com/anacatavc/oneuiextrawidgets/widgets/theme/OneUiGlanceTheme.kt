@@ -70,10 +70,6 @@ object OneUiGlanceTokens {
     private val RetroMp3CapSeamNightBase = Color(0xFF191D4D)
     private val CassetteShellDayBase = Color(0xFFDCE0E8)
     private val CassetteShellNightBase = Color(0xFF23262E)
-    private val VinylPlinthDayBase = Color(0xFFEBECEE)
-    private val VinylPlinthNightBase = Color(0xFF1D1E22)
-    private val MiniDiscShellDayBase = Color(0xFF334766)
-    private val MiniDiscShellNightBase = Color(0xFF1E293B)
 
     val SurfaceBackground: ColorProvider = dayNightColorProvider(
         day = SurfaceDayBase,
@@ -138,22 +134,6 @@ object OneUiGlanceTokens {
         return dayNightColorProvider(
             day = scaleColorAlpha(CassetteShellDayBase, opacityPct),
             night = scaleColorAlpha(CassetteShellNightBase, opacityPct)
-        )
-    }
-
-    fun vinylPlinthSurface(opacityPct: Int): ColorProvider {
-        if (opacityPct >= 100) return VinylPlinthSurface
-        return dayNightColorProvider(
-            day = scaleColorAlpha(VinylPlinthDayBase, opacityPct),
-            night = scaleColorAlpha(VinylPlinthNightBase, opacityPct)
-        )
-    }
-
-    fun miniDiscShellSurface(opacityPct: Int): ColorProvider {
-        if (opacityPct >= 100) return MiniDiscShellSurface
-        return dayNightColorProvider(
-            day = scaleColorAlpha(MiniDiscShellDayBase, opacityPct),
-            night = scaleColorAlpha(MiniDiscShellNightBase, opacityPct)
         )
     }
 
@@ -365,96 +345,9 @@ object OneUiGlanceTokens {
         night = Color(0xFF121316)
     )
 
-    val CassetteVuGreen = dayNightColorProvider(
-        day = Color(0xFF059669),
-        night = Color(0xFF10B981)
-    )
-
-    val CassetteVuAmber = dayNightColorProvider(
-        day = Color(0xFFD97706),
-        night = Color(0xFFF59E0B)
-    )
-
-    val CassetteVuRed = dayNightColorProvider(
-        day = Color(0xFFDC2626),
-        night = Color(0xFFEF4444)
-    )
-
     val CassetteVuInactive = dayNightColorProvider(
         day = Color(0xFFD6D3C9),
         night = Color(0xFF3B372F)
-    )
-
-    // Vinyl Turntable (Braun / Dieter Rams) Tokens (Day / Night adaptive)
-    val VinylPlinthSurface: ColorProvider = dayNightColorProvider(
-        day = VinylPlinthDayBase,
-        night = VinylPlinthNightBase
-    )
-
-    val VinylBraunAccent = dayNightColorProvider(
-        day = Color(0xFFD95D16),
-        night = Color(0xFFFF782C)
-    )
-
-    val VinylPrimaryActiveText = dayNightColorProvider(
-        day = Color(0xFFFFFFFF),
-        night = Color(0xFF121316)
-    )
-
-    val VinylReadoutSurface = dayNightColorProvider(
-        day = Color(0xFFFFFFFF),
-        night = Color(0xFF282A30)
-    )
-
-    val VinylControlSurface = dayNightColorProvider(
-        day = Color(0xFFDCDFE5),
-        night = Color(0xFF2E3138)
-    )
-
-    val VinylProgressTrack = dayNightColorProvider(
-        day = Color(0xFFD0D4DE),
-        night = Color(0xFF333640)
-    )
-
-    // MiniDisc Hi-MD Tokens (Day / Night adaptive)
-    val MiniDiscShellSurface: ColorProvider = dayNightColorProvider(
-        day = MiniDiscShellDayBase,
-        night = MiniDiscShellNightBase
-    )
-
-    val MiniDiscElBezelSurface = dayNightColorProvider(
-        day = Color(0xFF0B1118),
-        night = Color(0xFF0B1118)
-    )
-
-    val MiniDiscElText = dayNightColorProvider(
-        day = Color(0xFF34F5C5),
-        night = Color(0xFF2CE6B8)
-    )
-
-    val MiniDiscElSubtext = dayNightColorProvider(
-        day = Color(0xFF94A3B8),
-        night = Color(0xFF8DA2BA)
-    )
-
-    val MiniDiscHiMdAmber = dayNightColorProvider(
-        day = Color(0xFFF5C542),
-        night = Color(0xFFF5C542)
-    )
-
-    val MiniDiscTrackBg = dayNightColorProvider(
-        day = Color(0xFF1B2736),
-        night = Color(0xFF16202E)
-    )
-
-    val MiniDiscButtonSurface = dayNightColorProvider(
-        day = Color(0xFFEDEFF8),
-        night = Color(0xFFDCE1F0)
-    )
-
-    val MiniDiscButtonText = dayNightColorProvider(
-        day = Color(0xFF1E293B),
-        night = Color(0xFF131A26)
     )
 
     // Sun Arc & Golden/Blue Hour Tokens (Day / Night adaptive)
@@ -641,73 +534,6 @@ object OneUiCanvasPalette {
     const val CASSETTE_VU_AMBER: Int = 0xFFF59E0B.toInt()
     const val CASSETTE_VU_RED: Int = 0xFFEF4444.toInt()
     const val CASSETTE_VU_OFF: Int = 0xFF222631.toInt()
-
-    // Vinyl Turntable (Braun / Dieter Rams) Canvas Palette
-    const val VINYL_PLINTH_RECESS_LIGHT: Int = 0xFFD8DBE2.toInt()
-    const val VINYL_PLINTH_RECESS_DARK: Int = 0xFF15161A.toInt()
-    const val VINYL_PLATTER_TOP_LIGHT: Int = 0xFFECEEF3.toInt()
-    const val VINYL_PLATTER_BOTTOM_LIGHT: Int = 0xFFBFC4CE.toInt()
-    const val VINYL_PLATTER_TOP_DARK: Int = 0xFF565B68.toInt()
-    const val VINYL_PLATTER_BOTTOM_DARK: Int = 0xFF2E323B.toInt()
-    const val VINYL_PLATTER_RIM_LIGHT: Int = 0xFFFFFFFF.toInt()
-    const val VINYL_PLATTER_RIM_DARK: Int = 0xFF707685.toInt()
-    const val VINYL_STROBE_DOT_LIGHT: Int = 0xFF5B6170.toInt()
-    const val VINYL_STROBE_DOT_DARK: Int = 0xFFD0D5E0.toInt()
-    const val VINYL_STROBE_GLOW_ORANGE: Int = 0xFFD95D16.toInt()
-    const val VINYL_STROBE_HALO_ORANGE: Int = 0x48FF782C
-    const val VINYL_DISC_BASE: Int = 0xFF111216.toInt()
-    const val VINYL_DISC_RIM: Int = 0xFF323640.toInt()
-    const val VINYL_GROOVE_STROKE: Int = 0x38525866
-    const val VINYL_TRACK_BAND_STROKE: Int = 0x58262A34
-    const val VINYL_LEADOUT_STROKE: Int = 0x55747B8C
-    const val VINYL_SPECULAR_SHEEN: Int = 0x2AFFFFFF
-    const val VINYL_SPECULAR_SOFT: Int = 0x12FFFFFF
-    const val VINYL_SPECULAR_CLEAR: Int = 0x00FFFFFF
-    const val VINYL_LABEL_OUTER: Int = 0xFFD95D16.toInt()
-    const val VINYL_LABEL_INNER: Int = 0xFFF6F1E2.toInt()
-    const val VINYL_LABEL_ACCENT: Int = 0xFF23252C.toInt()
-    const val VINYL_LABEL_TEXT: Int = 0xFF23252C.toInt()
-    const val VINYL_SPINDLE_SHADOW: Int = 0x66000000
-    const val VINYL_SPINDLE_CHROME_LIGHT: Int = 0xFFF8FAFC.toInt()
-    const val VINYL_SPINDLE_CHROME_DARK: Int = 0xFF7D8596.toInt()
-    const val VINYL_TONEARM_SHADOW: Int = 0x45000000
-    const val VINYL_TONEARM_BASE_LIGHT: Int = 0xFFC5C9D3.toInt()
-    const val VINYL_TONEARM_BASE_DARK: Int = 0xFF2B2E36.toInt()
-    const val VINYL_TONEARM_GIMBAL_RING: Int = 0xFF6B7280.toInt()
-    const val VINYL_TONEARM_SILVER_LIGHT: Int = 0xFFF3F5F9.toInt()
-    const val VINYL_TONEARM_SILVER_DARK: Int = 0xFF9AA1B0.toInt()
-    const val VINYL_COUNTERWEIGHT_DARK: Int = 0xFF343842.toInt()
-    const val VINYL_HEADSHELL_BODY: Int = 0xFF1F2229.toInt()
-    const val VINYL_HEADSHELL_ACCENT: Int = 0xFFFF782C.toInt()
-    const val VINYL_STYLUS_GLOW: Int = 0x55FF782C
-    const val VINYL_ARM_REST_DARK: Int = 0xFF474C59.toInt()
-    const val VINYL_PITCH_TRACK_DARK: Int = 0xFF14161B.toInt()
-    const val VINYL_PITCH_TRACK_LIGHT: Int = 0xFFB8BEC9.toInt()
-
-    // MiniDisc Hi-MD Canvas Palette
-    const val MINIDISC_SHELL_TOP_LIGHT: Int = 0xFF455D82.toInt()
-    const val MINIDISC_SHELL_BOTTOM_LIGHT: Int = 0xFF2B3D59.toInt()
-    const val MINIDISC_SHELL_TOP_DARK: Int = 0xFF2A3950.toInt()
-    const val MINIDISC_SHELL_BOTTOM_DARK: Int = 0xFF182233.toInt()
-    const val MINIDISC_SHELL_BEVEL: Int = 0x55A7C0E8
-    const val MINIDISC_ARROW_ACCENT: Int = 0xFFF5C542.toInt()
-    const val MINIDISC_WINDOW_BG: Int = 0x550B1118
-    const val MINIDISC_WINDOW_STROKE: Int = 0xFF566E94.toInt()
-    const val MINIDISC_WINDOW_SHEEN: Int = 0x28FFFFFF
-    const val MINIDISC_DISC_TEAL: Int = 0xFF2CE6B8.toInt()
-    const val MINIDISC_DISC_CYAN: Int = 0xFF38BDF8.toInt()
-    const val MINIDISC_DISC_VIOLET: Int = 0xFF8B5CF6.toInt()
-    const val MINIDISC_DISC_MAGENTA: Int = 0xFFEC4899.toInt()
-    const val MINIDISC_DISC_INDIGO: Int = 0xFF4F46E5.toInt()
-    const val MINIDISC_DISC_RING: Int = 0x44FFFFFF
-    const val MINIDISC_SHUTTER_TOP: Int = 0xFFF1F5F9.toInt()
-    const val MINIDISC_SHUTTER_MID: Int = 0xFFCBD5E1.toInt()
-    const val MINIDISC_SHUTTER_BOTTOM: Int = 0xFF94A3B8.toInt()
-    const val MINIDISC_SHUTTER_STROKE: Int = 0xFF475569.toInt()
-    const val MINIDISC_SHUTTER_TEXT: Int = 0xFF1E293B.toInt()
-    const val MINIDISC_HUB_OUTER: Int = 0xFFE2E8F0.toInt()
-    const val MINIDISC_HUB_INNER: Int = 0xFF334155.toInt()
-    const val MINIDISC_HUB_RING: Int = 0xFF64748B.toInt()
 
     // Sun Arc Canvas Palette
     const val SUN_ARC_HORIZON_LIGHT: Int = 0xFF94A3B8.toInt()

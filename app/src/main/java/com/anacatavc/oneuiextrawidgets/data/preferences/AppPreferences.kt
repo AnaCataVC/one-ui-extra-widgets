@@ -64,6 +64,23 @@ object AppPreferences {
     private val KEY_WMO = intPreferencesKey("weather_wmo_code")
     private val KEY_CLOUD_COVER = intPreferencesKey("weather_cloud_cover")
     private val KEY_UPDATED = longPreferencesKey("weather_updated_ms")
+    private val KEY_PREFERRED_MUSIC_APP = stringPreferencesKey("preferred_music_app_package")
+
+    /** Package the retro players' Play button opens; `null` keeps plain session control. */
+    fun observePreferredMusicApp(context: Context): Flow<String?> =
+        context.appDataStore.data.map { prefs ->
+            prefs[KEY_PREFERRED_MUSIC_APP]?.takeIf { it.isNotBlank() }
+        }
+
+    suspend fun savePreferredMusicApp(context: Context, packageName: String?) {
+        context.appDataStore.edit { prefs ->
+            if (packageName.isNullOrBlank()) {
+                prefs.remove(KEY_PREFERRED_MUSIC_APP)
+            } else {
+                prefs[KEY_PREFERRED_MUSIC_APP] = packageName
+            }
+        }
+    }
 
     private fun widgetOpacityKey(appWidgetId: Int) =
         intPreferencesKey("widget_opacity_$appWidgetId")

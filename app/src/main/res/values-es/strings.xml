@@ -18,7 +18,7 @@
     <!-- Permisos -->
     <string name="permissions_card_title">Permisos y Accesos</string>
     <string name="perm_location_desc">Ubicación para Clima local, Calidad del Aire (AQI) y nombre Wi-Fi</string>
-    <string name="perm_notification_desc">Acceso a notificaciones para widgets de Música Retro (iPod, Walkman, Vinilo, MiniDisc)</string>
+    <string name="perm_notification_desc">Acceso a notificaciones para widgets de Música Retro (iPod, MP3, Discman, Walkman)</string>
     <string name="perm_phone_desc">Estado del teléfono para potencia de señal 5G NR / LTE en dBm</string>
     <string name="btn_grant">Permitir</string>
     <string name="status_granted">Activo</string>
@@ -80,10 +80,6 @@
     <string name="widget_music_discman_desc">Reproductor de CD portátil con carátula en disco y ESP Anti-Shock</string>
     <string name="widget_music_cassette_title">Música Retro: Walkman Cassette</string>
     <string name="widget_music_cassette_desc">Cassette retro de los 80/90 con carretes dinámicos según el progreso y botones físicos</string>
-    <string name="widget_music_vinyl_title">Música Retro: Tocadiscos Vinilo</string>
-    <string name="widget_music_vinyl_desc">Tocadiscos minimalista con vinilo surcado, carátula en sello y brazo fonocaptor</string>
-    <string name="widget_music_minidisc_title">Música Retro: MiniDisc Hi-MD</string>
-    <string name="widget_music_minidisc_desc">Reproductor Hi-MD 2000s con pantalla electroluminiscente ATRAC y controles ergonómicos</string>
     <string name="music_no_track">Sin música activa</string>
     <string name="music_tap_to_play">Reproduce música en tu app favorita</string>
 
@@ -115,4 +111,9 @@
     <string name="widget_config_font_system">Sistema</string>
     <string name="widget_config_font_compact">Compacto</string>
     <string name="widget_config_font_large">Grande</string>
+    <string name="music_app_picker_title">App de música para Play</string>
+    <string name="music_app_picker_desc">Si no hay nada sonando, el botón Play de los widgets iPod, MP3, Discman y Walkman abre esta app. Mientras suena música, Play funciona como Pausa.</string>
+    <string name="music_app_picker_none">Ninguna (controlar el reproductor activo)</string>
+    <string name="music_app_picker_choose">Elegir</string>
+    <string name="music_app_picker_cancel">Cancelar</string>
 </resources>

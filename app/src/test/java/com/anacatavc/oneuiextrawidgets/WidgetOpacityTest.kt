@@ -14,12 +14,8 @@ import com.anacatavc.oneuiextrawidgets.widgets.music.DiscmanWidget
 import com.anacatavc.oneuiextrawidgets.widgets.music.DiscmanWidgetReceiver
 import com.anacatavc.oneuiextrawidgets.widgets.music.IpodClassicWidget
 import com.anacatavc.oneuiextrawidgets.widgets.music.IpodClassicWidgetReceiver
-import com.anacatavc.oneuiextrawidgets.widgets.music.MiniDiscWidget
-import com.anacatavc.oneuiextrawidgets.widgets.music.MiniDiscWidgetReceiver
 import com.anacatavc.oneuiextrawidgets.widgets.music.RetroMp3Widget
 import com.anacatavc.oneuiextrawidgets.widgets.music.RetroMp3WidgetReceiver
-import com.anacatavc.oneuiextrawidgets.widgets.music.VinylTurntableWidget
-import com.anacatavc.oneuiextrawidgets.widgets.music.VinylTurntableWidgetReceiver
 import com.anacatavc.oneuiextrawidgets.widgets.network.OneUiNetworkWidget
 import com.anacatavc.oneuiextrawidgets.widgets.network.OneUiNetworkWidgetReceiver
 import com.anacatavc.oneuiextrawidgets.widgets.theme.OneUiGlanceTokens
@@ -75,7 +71,7 @@ class WidgetOpacityTest {
     }
 
     @Test
-    fun `resolveWidgetForProvider maps all 15 receivers and rejects unknown`() {
+    fun `resolveWidgetForProvider maps all 13 receivers and rejects unknown`() {
         val expectedMappings = listOf(
             OneUiRainWidgetReceiver::class.java.name to OneUiRainWidget::class.java,
             OneUiAqiWidgetReceiver::class.java.name to OneUiAqiWidget::class.java,
@@ -88,12 +84,10 @@ class WidgetOpacityTest {
             RetroMp3WidgetReceiver::class.java.name to RetroMp3Widget::class.java,
             DiscmanWidgetReceiver::class.java.name to DiscmanWidget::class.java,
             CassetteWalkmanWidgetReceiver::class.java.name to CassetteWalkmanWidget::class.java,
-            VinylTurntableWidgetReceiver::class.java.name to VinylTurntableWidget::class.java,
-            MiniDiscWidgetReceiver::class.java.name to MiniDiscWidget::class.java,
             OneUiNetworkWidgetReceiver::class.java.name to OneUiNetworkWidget::class.java,
             OneUiBatteryThermalWidgetReceiver::class.java.name to OneUiBatteryThermalWidget::class.java
         )
-        assertEquals(15, expectedMappings.size)
+        assertEquals(13, expectedMappings.size)
         expectedMappings.forEach { (className, widgetClass) ->
             val resolved = WidgetInstanceHelper.resolveWidgetForProvider(className)
             assertNotNull("Expected widget for $className", resolved)
