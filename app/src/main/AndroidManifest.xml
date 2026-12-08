@@ -127,9 +127,6 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_weather_moon_info" />
-            <meta-data
-                android:name="com.samsung.android.appwidget.provider"
-                android:resource="@xml/samsung_sub_screen_provider" />
         </receiver>
 
         <!-- 1e. Weather Widget: Solar Arc & Golden Hour -->
@@ -143,9 +140,6 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_weather_sun_arc_info" />
-            <meta-data
-                android:name="com.samsung.android.appwidget.provider"
-                android:resource="@xml/samsung_sub_screen_provider" />
         </receiver>
 
         <!-- 1f. Weather Widget: Night Sky & Stargazing Index -->
@@ -159,9 +153,6 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_weather_stargazing_info" />
-            <meta-data
-                android:name="com.samsung.android.appwidget.provider"
-                android:resource="@xml/samsung_sub_screen_provider" />
         </receiver>
 
         <!-- 1g. Weather Widget: Combined Environmental Overview -->
@@ -207,9 +198,6 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_music_ipod_info" />
-            <meta-data
-                android:name="com.samsung.android.appwidget.provider"
-                android:resource="@xml/samsung_sub_screen_provider" />
         </receiver>
 
         <!-- 4. Retro Music Widget: 2000s MP3 LCD Stick -->
@@ -223,9 +211,6 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_music_mp3_info" />
-            <meta-data
-                android:name="com.samsung.android.appwidget.provider"
-                android:resource="@xml/samsung_sub_screen_provider" />
         </receiver>
 
         <!-- 5. Retro Music Widget: Portable CD Discman -->
@@ -255,9 +240,6 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_music_cassette_info" />
-            <meta-data
-                android:name="com.samsung.android.appwidget.provider"
-                android:resource="@xml/samsung_sub_screen_provider" />
         </receiver>
 
         <!-- 7. 5G & Wi-Fi Network Quality Widget -->
@@ -271,9 +253,6 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_network_info" />
-            <meta-data
-                android:name="com.samsung.android.appwidget.provider"
-                android:resource="@xml/samsung_sub_screen_provider" />
         </receiver>
 
         <!-- 8. Battery Thermal & Electrical Health Widget -->
@@ -287,9 +266,6 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_battery_thermal_info" />
-            <meta-data
-                android:name="com.samsung.android.appwidget.provider"
-                android:resource="@xml/samsung_sub_screen_provider" />
         </receiver>
 
         <!-- Persist AppCompat per-app locales on Android 8–12 (API < 33) -->

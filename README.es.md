@@ -20,7 +20,7 @@
 
 ## Descripción del Proyecto
 
-**One UI Extra Widgets** amplía la pantalla de inicio de teléfonos Samsung Galaxy con catorce widgets eficientes en batería y diseñados bajo los lineamientos visuales de **Samsung One UI** (esquinas redondeadas de `26dp`, superficies translúcidas adaptativas día/noche y cabeceras ergonómicas pensadas para el uso con una sola mano). Aunque su foco principal es el **Samsung Galaxy A55 5G** (pantalla Super AMOLED `1080×2340`, **One UI 8.5 / Android 16**) y el **Samsung Galaxy Z Flip 8** (**One UI 9 / Android 17**, con soporte nativo **FlexWindow** `sub_screen` en los 11 widgets multi-celda), utiliza APIs estándar de Android Jetpack (`minSdk = 26`, `targetSdk = 36`) para garantizar compatibilidad total con cualquier teléfono Android moderno sin requerir root ni permisos de firma del sistema.
+**One UI Extra Widgets** amplía la pantalla de inicio de teléfonos Samsung Galaxy con catorce widgets eficientes en batería y diseñados bajo los lineamientos visuales de **Samsung One UI** (esquinas redondeadas de `26dp`, superficies translúcidas adaptativas día/noche y cabeceras ergonómicas pensadas para el uso con una sola mano). Aunque su foco principal es el **Samsung Galaxy A55 5G** (pantalla Super AMOLED `1080×2340`, **One UI 8.5 / Android 16**) y el **Samsung Galaxy Z Flip 8** (**One UI 9 / Android 17**, con soporte nativo **FlexWindow** `sub_screen` para Discman, Astrología y Clima Combinado), utiliza APIs estándar de Android Jetpack (`minSdk = 26`, `targetSdk = 36`) para garantizar compatibilidad total con cualquier teléfono Android moderno sin requerir root ni permisos de firma del sistema.
 
 ### Características Principales
 
