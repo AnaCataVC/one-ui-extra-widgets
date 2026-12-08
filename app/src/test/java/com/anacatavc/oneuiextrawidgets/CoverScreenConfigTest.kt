@@ -10,32 +10,33 @@ import javax.xml.parsers.DocumentBuilderFactory
 
 /**
  * Regression tests for Samsung FlexWindow (`sub_screen`) widget eligibility
+ * (restricted to the 3 full-4x4-ready widgets due to One UI SystemUI forcing 4x4 on third-party widgets)
  * and `OneUiWeatherOverviewWidget` 4-card Glance layout modifiers.
  */
 class CoverScreenConfigTest {
 
     private val expectedCoverScreenWidgets = mapOf(
+        ".widgets.weather.OneUiWeatherOverviewWidgetReceiver" to "widget_weather_overview_info.xml",
+        ".widgets.astrology.OneUiAstrologyWidgetReceiver" to "widget_astrology_info.xml",
+        ".widgets.music.DiscmanWidgetReceiver" to "widget_music_discman_info.xml"
+    )
+
+    private val expectedHomeOnlyWidgets = mapOf(
+        ".widgets.weather.OneUiRainWidgetReceiver" to "widget_weather_rain_info.xml",
+        ".widgets.weather.OneUiAqiWidgetReceiver" to "widget_weather_aqi_info.xml",
+        ".widgets.weather.OneUiUvWidgetReceiver" to "widget_weather_uv_info.xml",
         ".widgets.weather.OneUiMoonPhaseWidgetReceiver" to "widget_weather_moon_info.xml",
         ".widgets.weather.OneUiSunArcWidgetReceiver" to "widget_weather_sun_arc_info.xml",
         ".widgets.weather.OneUiStargazingWidgetReceiver" to "widget_weather_stargazing_info.xml",
-        ".widgets.weather.OneUiWeatherOverviewWidgetReceiver" to "widget_weather_overview_info.xml",
-        ".widgets.astrology.OneUiAstrologyWidgetReceiver" to "widget_astrology_info.xml",
         ".widgets.music.IpodClassicWidgetReceiver" to "widget_music_ipod_info.xml",
         ".widgets.music.RetroMp3WidgetReceiver" to "widget_music_mp3_info.xml",
-        ".widgets.music.DiscmanWidgetReceiver" to "widget_music_discman_info.xml",
         ".widgets.music.CassetteWalkmanWidgetReceiver" to "widget_music_cassette_info.xml",
         ".widgets.network.OneUiNetworkWidgetReceiver" to "widget_network_info.xml",
         ".widgets.battery.OneUiBatteryThermalWidgetReceiver" to "widget_battery_thermal_info.xml"
     )
 
-    private val expectedHomeOnlyMicroWidgets = mapOf(
-        ".widgets.weather.OneUiRainWidgetReceiver" to "widget_weather_rain_info.xml",
-        ".widgets.weather.OneUiAqiWidgetReceiver" to "widget_weather_aqi_info.xml",
-        ".widgets.weather.OneUiUvWidgetReceiver" to "widget_weather_uv_info.xml"
-    )
-
     @Test
-    fun `all 11 multi-cell widgets declare Samsung sub_screen metadata and keyguard category`() {
+    fun `only the 3 4x4-ready widgets declare Samsung sub_screen metadata and keyguard category`() {
         val manifestFile = resolveMainFile("AndroidManifest.xml")
         val xmlDir = resolveMainFile("res/xml")
         val doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(manifestFile)
@@ -67,20 +68,12 @@ class CoverScreenConfigTest {
                 "$xmlFileName must include keyguard in android:widgetCategory",
                 providerXml.contains("android:widgetCategory=\"home_screen|keyguard\"")
             )
-            val hasSupportedCoverSize =
-                (providerXml.contains("android:targetCellWidth=\"2\"") ||
-                    providerXml.contains("android:targetCellWidth=\"4\"")) &&
-                    providerXml.contains("android:targetCellHeight=\"2\"")
-            assertTrue(
-                "$xmlFileName must default to 2x2 or 4x2 so FlexWindow displays it without resizing",
-                hasSupportedCoverSize
-            )
         }
 
-        for ((receiverName, xmlFileName) in expectedHomeOnlyMicroWidgets) {
+        for ((receiverName, xmlFileName) in expectedHomeOnlyWidgets) {
             val subScreenMeta = receiverMetaByName[receiverName].orEmpty()
             assertTrue(
-                "$receiverName (1x1 micro-pill) must stay home_screen only",
+                "$receiverName must stay home_screen only so SystemUI does not force-stretch it to 4x4",
                 subScreenMeta.isEmpty()
             )
             val providerXml = File(xmlDir, xmlFileName).readText()
