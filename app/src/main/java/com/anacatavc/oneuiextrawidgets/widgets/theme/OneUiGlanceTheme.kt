@@ -60,6 +60,8 @@ object OneUiGlanceTokens {
 
     private val SurfaceDayBase = Color(0xF2F4F5F8)
     private val SurfaceNightBase = Color(0xEB1C1C1E)
+    private val PrimaryTextDay = Color(0xFF121316)
+    private val PrimaryTextNight = Color(0xFFF5F6F9)
     private val InnerCardDayBase = Color(0xFFFFFFFF)
     private val InnerCardNightBase = Color(0xFF2C2C2E)
     private val IpodShellDayBase = Color(0xFFEAECEF)
@@ -70,6 +72,10 @@ object OneUiGlanceTokens {
     private val RetroMp3CapSeamNightBase = Color(0xFF191D4D)
     private val CassetteShellDayBase = Color(0xFFDCE0E8)
     private val CassetteShellNightBase = Color(0xFF23262E)
+
+    fun surfaceBaseColor(isDark: Boolean): Color = if (isDark) SurfaceNightBase else SurfaceDayBase
+
+    fun primaryTextBaseColor(isDark: Boolean): Color = if (isDark) PrimaryTextNight else PrimaryTextDay
 
     val SurfaceBackground: ColorProvider = dayNightColorProvider(
         day = SurfaceDayBase,
@@ -448,6 +454,8 @@ object OneUiCanvasPalette {
     const val DISCMAN_PILL_STROKE: Int = 0xFF4B505C.toInt()
     const val DISCMAN_SPEAKER_DOT: Int = 0xFF101216.toInt()
     const val DISCMAN_LATCH_ACCENT: Int = 0xFF8E95E8.toInt()
+    const val DISCMAN_PROGRESS_TRACK: Int = 0x33FFFFFF
+    const val DISCMAN_PROGRESS_ACTIVE: Int = 0xFF35E8F7.toInt()
 
     const val ASTRO_DIRECT_LIGHT: Int = 0xFF0381FE.toInt()
     const val ASTRO_DIRECT_DARK: Int = 0xFF3E9BFF.toInt()
@@ -484,6 +492,8 @@ object OneUiCanvasPalette {
     const val SIGNAL_MUTED_DARK: Int = 0xFF64748B.toInt()
     const val SIGNAL_BAR_EMPTY_LIGHT: Int = 0xFFE2E5EE.toInt()
     const val SIGNAL_BAR_EMPTY_DARK: Int = 0xFF3A3D47.toInt()
+    const val SIGNAL_BADGE_ALPHA_BG: Int = 0x24000000
+    const val SIGNAL_BADGE_ALPHA_RING: Int = 0x44000000
     const val SIGNAL_BADGE_BG_LIGHT: Int = 0x1A0381FE
     const val SIGNAL_BADGE_BG_DARK: Int = 0x243E9BFF
 

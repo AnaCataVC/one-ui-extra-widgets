@@ -43,6 +43,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import com.anacatavc.oneuiextrawidgets.ui.theme.OneUiBlue
+import com.anacatavc.oneuiextrawidgets.widgets.theme.OneUiCanvasPalette
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.anacatavc.oneuiextrawidgets.R
@@ -248,9 +250,9 @@ private fun TransparencyPreviewBox(
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val isDark = isSystemInDarkTheme()
-    val baseSurface = if (isDark) Color(0xEB1C1C1E) else Color(0xF2F4F5F8)
+    val baseSurface = OneUiGlanceTokens.surfaceBaseColor(isDark)
     val previewSurface = OneUiGlanceTokens.scaleColorAlpha(baseSurface, opacityPct)
-    val previewText = if (isDark) Color(0xFFF5F6F9) else Color(0xFF121316)
+    val previewText = OneUiGlanceTokens.primaryTextBaseColor(isDark)
     val systemScale = OneUiGlanceTokens.systemFontScale(context)
     val titleSp = OneUiGlanceTokens.scaledSp(16f, systemScale, fontScaleMode)
     val subSp = OneUiGlanceTokens.scaledSp(12f, systemScale, fontScaleMode)
@@ -260,22 +262,22 @@ private fun TransparencyPreviewBox(
         modifier = Modifier
             .fillMaxWidth()
             .height(132.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(OneUiGlanceTokens.CornerRadius))
             .background(
                 Brush.linearGradient(
                     colors = listOf(
-                        Color(0xFF0381FE),
-                        Color(0xFF35E8F7),
-                        Color(0xFF7C3AED)
+                        OneUiBlue,
+                        Color(OneUiCanvasPalette.RAIN_ARC_END),
+                        Color(OneUiCanvasPalette.ASTRO_SHADOW_LIGHT)
                     )
                 )
             )
-            .padding(16.dp)
+            .padding(OneUiGlanceTokens.CardPadding)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(OneUiGlanceTokens.CornerRadius))
+                .clip(RoundedCornerShape(OneUiGlanceTokens.InnerRadius))
                 .background(previewSurface)
                 .padding(horizontal = 16.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)

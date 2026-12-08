@@ -165,12 +165,15 @@ object MusicCanvasRenderer {
     fun renderDiscmanBodyBitmap(
         sizePx: Int = 420,
         isDarkTheme: Boolean = true,
-        opacityPct: Int = 100
+        opacityPct: Int = 100,
+        progressFraction: Float = 0f,
+        isPlaying: Boolean = false
     ): Bitmap {
         val alphaInt = OneUiGlanceTokens.bitmapAlphaFromOpacity(opacityPct)
         if (alphaInt == 0) {
             return Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
         }
+        val progress = if (progressFraction.isNaN()) 0f else progressFraction.coerceIn(0f, 1f)
         val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         val cx = sizePx / 2f
@@ -211,15 +214,46 @@ object MusicCanvasRenderer {
         }
         canvas.drawCircle(cx, cy, bodyR, bodyRimPaint)
 
-        // Top-right lid-release latch accent on the outer bevel
-        val latchRect = RectF(cx - outerR * 0.97f, cy - outerR * 0.97f, cx + outerR * 0.97f, cy + outerR * 0.97f)
+        // Outer bevel circular playback progress ring (track + active arc)
+        val ringR = sizePx * 0.473f
+        val ringRect = RectF(cx - ringR, cy - ringR, cx + ringR, cy + ringR)
+        val ringStroke = (sizePx * 0.017f).coerceAtLeast(3f)
+        val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = OneUiCanvasPalette.DISCMAN_PROGRESS_TRACK
+            style = Paint.Style.STROKE
+            strokeWidth = ringStroke
+        }
+        canvas.drawArc(ringRect, 0f, 360f, false, trackPaint)
+
+        val sweepDeg = when {
+            progress > 0f -> (progress * 360f).coerceIn(6f, 360f)
+            isPlaying -> 10f
+            else -> 0f
+        }
+        if (sweepDeg > 0f) {
+            val progressPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = if (isPlaying) {
+                    OneUiCanvasPalette.DISCMAN_PROGRESS_ACTIVE
+                } else {
+                    OneUiCanvasPalette.DISCMAN_LATCH_ACCENT
+                }
+                style = Paint.Style.STROKE
+                strokeWidth = ringStroke
+                strokeCap = Paint.Cap.ROUND
+            }
+            canvas.drawArc(ringRect, -90f, sweepDeg, false, progressPaint)
+        }
+
+        // Subtle top-right lid-release latch accent on the inner rim
+        val latchR = bodyR * 0.96f
+        val latchRect = RectF(cx - latchR, cy - latchR, cx + latchR, cy + latchR)
         val latchPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = OneUiCanvasPalette.DISCMAN_LATCH_ACCENT
             style = Paint.Style.STROKE
-            strokeWidth = sizePx * 0.024f
+            strokeWidth = sizePx * 0.014f
             strokeCap = Paint.Cap.ROUND
         }
-        canvas.drawArc(latchRect, -64f, 26f, false, latchPaint)
+        canvas.drawArc(latchRect, -64f, 22f, false, latchPaint)
 
         val titlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = OneUiCanvasPalette.DISCMAN_TITLE_TEXT

@@ -544,6 +544,7 @@ internal fun calculateMp3Layout(widthDp: Float, heightDp: Float): RetroMp3Layout
 
 internal data class DiscmanLayoutSpec(
     val discSizeDp: Float,
+    val lcdTopDp: Float,
     val lcdWidthDp: Float,
     val lcdHeightDp: Float,
     val buttonSizeDp: Float,
@@ -554,12 +555,14 @@ internal fun calculateDiscmanLayout(widthDp: Float, heightDp: Float): DiscmanLay
     val safeW = widthDp.coerceAtLeast(140f)
     val safeH = heightDp.coerceAtLeast(140f)
     val discSize = minOf(safeW, safeH).coerceIn(140f, 320f)
-    val lcdWidth = discSize * 0.64f
-    val lcdHeight = (discSize * 0.24f).coerceIn(36f, 76f)
+    val lcdTop = discSize * 0.330f
+    val lcdWidth = discSize * 0.652f
+    val lcdHeight = discSize * 0.229f
     val btnSize = (discSize * 0.165f).coerceIn(26f, 44f)
     val sideBtnSize = (discSize * 0.125f).coerceIn(20f, 34f)
     return DiscmanLayoutSpec(
         discSizeDp = discSize,
+        lcdTopDp = lcdTop,
         lcdWidthDp = lcdWidth,
         lcdHeightDp = lcdHeight,
         buttonSizeDp = btnSize,
@@ -1009,11 +1012,19 @@ class DiscmanWidget : GlanceAppWidget() {
             val playAction = rememberPlayAction(context, media, preferredApp)
             val opacityPct by opacityFlow.collectAsState(initial = initialOpacity)
             val fontScaleMode by fontScaleFlow.collectAsState(initial = initialFontScale)
-            val discmanBitmap = remember(isDark, opacityPct) {
+            val progressFraction = if (media.durationMs > 0L) {
+                (media.positionMs.toFloat() / media.durationMs.toFloat()).coerceIn(0f, 1f)
+            } else {
+                0f
+            }
+            val quantizedProgress = quantizeProgressForCanvas(progressFraction, steps = 60)
+            val discmanBitmap = remember(isDark, opacityPct, quantizedProgress, media.isPlaying) {
                 WidgetCanvasRenderer.renderDiscmanBodyBitmap(
                     sizePx = 440,
                     isDarkTheme = isDark,
-                    opacityPct = opacityPct
+                    opacityPct = opacityPct,
+                    progressFraction = quantizedProgress,
+                    isPlaying = media.isPlaying
                 )
             }
             val size = LocalSize.current
@@ -1054,7 +1065,7 @@ class DiscmanWidget : GlanceAppWidget() {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = GlanceModifier.fillMaxSize()
                     ) {
-                        Spacer(modifier = GlanceModifier.height((layout.discSizeDp * 0.305f).dp))
+                        Spacer(modifier = GlanceModifier.height(layout.lcdTopDp.dp))
 
                         // Cyan Backlit LCD Display (no album art, track + time)
                         Column(
@@ -1063,7 +1074,7 @@ class DiscmanWidget : GlanceAppWidget() {
                                 .height(layout.lcdHeightDp.dp)
                                 .cornerRadius(7.dp)
                                 .background(OneUiGlanceTokens.RetroLcdBacklight)
-                                .padding(horizontal = 8.dp, vertical = 3.dp)
+                                .padding(horizontal = 8.dp, vertical = 2.dp)
                                 .clickable(actionStartActivity(lcdClickIntent)),
                             verticalAlignment = Alignment.CenterVertically
                         ) {

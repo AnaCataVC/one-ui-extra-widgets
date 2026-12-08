@@ -84,4 +84,11 @@
     <color name="oneui_preview_thermal_cool">#FF34D399</color>
     <color name="oneui_preview_thermal_warm">#FFFBBF24</color>
     <color name="oneui_preview_thermal_hot">#FFF87171</color>
+
+    <!-- Astrology & Zodiac Preview Glow Tokens (Night) -->
+    <color name="oneui_preview_astro_glow">#283E9BFF</color>
+    <color name="oneui_preview_zodiac_fire_glow">#28FB923C</color>
+    <color name="oneui_preview_zodiac_earth_glow">#2834D399</color>
+    <color name="oneui_preview_zodiac_air_glow">#28FBBF24</color>
+    <color name="oneui_preview_zodiac_water_glow">#28818CF8</color>
 </resources>

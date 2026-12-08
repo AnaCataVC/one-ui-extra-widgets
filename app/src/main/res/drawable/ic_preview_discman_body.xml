@@ -8,12 +8,25 @@
     <path
         android:fillColor="@color/oneui_preview_discman_bevel"
         android:pathData="M90,3 A87,87 0 1,1 89.99,3 Z" />
+    <!-- Outer bevel circular progress track & active arc -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M90,5 A85,85 0 1,1 89.99,5 Z"
+        android:strokeAlpha="0.22"
+        android:strokeColor="@color/oneui_preview_discman_title"
+        android:strokeWidth="3" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M90,5 A85,85 0 1,1 16,132"
+        android:strokeColor="@color/oneui_preview_lcd_cyan_bg"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
     <!-- Top-right lavender lid-release latch -->
     <path
-        android:pathData="M128,14 A84,84 0 0,1 157,38"
+        android:pathData="M126,18 A80,80 0 0,1 153,41"
         android:strokeColor="@color/oneui_preview_discman_latch"
         android:strokeLineCap="round"
-        android:strokeWidth="4" />
+        android:strokeWidth="3" />
     <!-- Matte dark graphite body -->
     <path
         android:fillColor="@color/oneui_preview_discman_body"

@@ -76,6 +76,15 @@ class IpodLayoutSpecTest {
         assertTrue(largeSpec.lcdHeightDp in 36f..76f)
         assertTrue(largeSpec.buttonSizeDp in 26f..44f)
         assertTrue(largeSpec.buttonSizeDp > largeSpec.sideButtonSizeDp)
+
+        listOf(140f, 180f, 240f, 320f).forEach { size ->
+            val spec = calculateDiscmanLayout(widthDp = size, heightDp = size)
+            val recessTop = size * 0.3206f
+            val recessBottom = size * 0.5690f
+            assertTrue("lcdTop fits recess at $size", spec.lcdTopDp > recessTop)
+            assertTrue("lcdBottom fits recess at $size", spec.lcdTopDp + spec.lcdHeightDp < recessBottom)
+            assertEquals(size * 0.4448f, spec.lcdTopDp + spec.lcdHeightDp / 2f, size * 0.005f)
+        }
     }
 
     @Test

@@ -323,11 +323,15 @@ object WidgetCanvasRenderer {
     fun renderDiscmanBodyBitmap(
         sizePx: Int = 420,
         isDarkTheme: Boolean = true,
-        opacityPct: Int = 100
+        opacityPct: Int = 100,
+        progressFraction: Float = 0f,
+        isPlaying: Boolean = false
     ): Bitmap = MusicCanvasRenderer.renderDiscmanBodyBitmap(
         sizePx = sizePx,
         isDarkTheme = isDarkTheme,
-        opacityPct = opacityPct
+        opacityPct = opacityPct,
+        progressFraction = progressFraction,
+        isPlaying = isPlaying
     )
 
     /**
@@ -444,13 +448,13 @@ object WidgetCanvasRenderer {
         // Soft tinted One UI circular backdrop + subtle ring
         val badgeRadius = safeSize * 0.46f
         val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = (accent and 0x00FFFFFF) or 0x24000000
+            color = (accent and 0x00FFFFFF) or OneUiCanvasPalette.SIGNAL_BADGE_ALPHA_BG
             style = Paint.Style.FILL
         }
         canvas.drawCircle(cx, cy, badgeRadius, bgPaint)
 
         val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = (accent and 0x00FFFFFF) or 0x44000000
+            color = (accent and 0x00FFFFFF) or OneUiCanvasPalette.SIGNAL_BADGE_ALPHA_RING
             style = Paint.Style.STROKE
             strokeWidth = (safeSize * 0.025f).coerceAtLeast(1.5f)
         }
@@ -513,13 +517,13 @@ object WidgetCanvasRenderer {
 
         val badgeRadius = safeSize * 0.46f
         val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = (accent and 0x00FFFFFF) or 0x24000000
+            color = (accent and 0x00FFFFFF) or OneUiCanvasPalette.SIGNAL_BADGE_ALPHA_BG
             style = Paint.Style.FILL
         }
         canvas.drawCircle(cx, cy, badgeRadius, bgPaint)
 
         val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = (accent and 0x00FFFFFF) or 0x44000000
+            color = (accent and 0x00FFFFFF) or OneUiCanvasPalette.SIGNAL_BADGE_ALPHA_RING
             style = Paint.Style.STROKE
             strokeWidth = (safeSize * 0.025f).coerceAtLeast(1.5f)
         }

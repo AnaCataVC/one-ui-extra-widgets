@@ -7,7 +7,7 @@
 
     <!-- Soft orbital backdrop -->
     <path
-        android:fillColor="#220381FE"
+        android:fillColor="@color/oneui_preview_astro_glow"
         android:pathData="M 32,32 m -28,0 a 28,28 0 1,0 56,0 a 28,28 0 1,0 -56,0" />
 
     <!-- Outer orbital track -->
