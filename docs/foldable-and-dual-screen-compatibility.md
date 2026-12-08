@@ -36,12 +36,13 @@ Unlike standard Android home-screen widgets (`android:widgetCategory="home_scree
    android:widgetCategory="home_screen|keyguard"
    ```
 
-### Communal Hub / Glanceable Hub Sizing Behavior
-On One UI 8 and One UI 9, the FlexWindow widget grid is built atop AOSP's **Communal Hub / Glanceable Hub** framework inside `SystemUI`. Unlike Samsung's first-party widgets (which can render in `2×2` or `4×2` cover-screen slots), **third-party widgets are typically normalized to a single `4×4` cover-screen tile (~`352 × 339 dp`)** regardless of smaller `minWidth`/`minHeight` values.
+### FlexWindow Slot Sizing (`2×2` and `4×2`)
+On Samsung FlexWindow, third-party widgets are non-resizable and render at their declared default `targetCellWidth` × `targetCellHeight` (restricted to `2×2` and `4×2` slots; `×1` and `3×1` defaults are filtered out by the cover-screen picker).
 
-Because **One UI Extra Widgets** uses `SizeMode.Exact` and reads `LocalSize.current`, widgets enabled for `sub_screen` automatically scale their proportions to fit the ~`352 × 339 dp` FlexWindow tile without clipping or fixed-pixel distortion:
-- **Square / 2×2-native widgets** (such as `DiscmanWidget` and `OneUiWeatherOverviewWidget`) and **4×2-native dashboards** (such as `OneUiAstrologyWidget`) expand naturally into their full-detail modes on the cover screen.
-- **1×1 micro-pills** (`OneUiRainWidget`, `OneUiAqiWidget`, `OneUiUvWidget`) remain scoped to `home_screen` only so they are not over-stretched on the 4×4 cover-screen tile; instead, `OneUiWeatherOverviewWidget` combines Rain, AQI, UV, and Lunar Illumination into a single 4-in-1 cover-screen card.
+Because **One UI Extra Widgets** uses `SizeMode.Exact` and reads `LocalSize.current`, all 11 cover-screen widgets default to either **`2×2`** or **`4×2`** while preserving smaller `minResizeWidth`/`minResizeHeight` bounds for the main inner display:
+- **`4×2` cover-screen widgets** (`IpodClassicWidget`, `RetroMp3Widget`, `CassetteWalkmanWidget`, `OneUiMoonPhaseWidget`, `OneUiAstrologyWidget`) render in their `WIDE` / `EXPANDED` layouts with full artwork, progress bars, and details.
+- **`2×2` cover-screen widgets** (`DiscmanWidget`, `OneUiWeatherOverviewWidget`, `OneUiNetworkWidget`, `OneUiBatteryThermalWidget`, `OneUiSunArcWidget`, `OneUiStargazingWidget`) render in their balanced `SQUARE` / `COMPACT` 2×2 layouts.
+- **1×1 micro-pills** (`OneUiRainWidget`, `OneUiAqiWidget`, `OneUiUvWidget`) remain scoped to `home_screen` only; `OneUiWeatherOverviewWidget` combines Rain, AQI, UV, and Lunar Illumination into a single 2×2 cover-screen card.
 
 ### Firmware & Launcher Fallbacks
 - On supported Galaxy Z Flip devices, users enable cover-screen widgets under **Settings → Cover screen → Widgets**.
@@ -52,19 +53,19 @@ Because **One UI Extra Widgets** uses `SizeMode.Exact` and reads `LocalSize.curr
 ## 3. Dual-Screen Implementation in This Repository
 
 ### Widgets Enabled on FlexWindow (`sub_screen`)
-| Widget | Receiver | Provider XML | FlexWindow Behavior (`~352 × 339 dp`) |
+| Widget | Receiver | Provider XML | Cover Slot & Behavior |
 | :--- | :--- | :--- | :--- |
-| **iPod Classic** | `IpodClassicWidgetReceiver` | `widget_music_ipod_info.xml` | Enters `TALL` mode (`calculateIpodLayout`) with full album art LCD, progress bar, and Click Wheel. |
-| **2000s USB MP3 Stick** | `RetroMp3WidgetReceiver` | `widget_music_mp3_info.xml` | Expands vertically (`calculateMp3Layout`) with cyan track readout, 5-bar EQ, and ergonomic controls. |
-| **Circular CD Discman** | `DiscmanWidgetReceiver` | `widget_music_discman_info.xml` | Scales circular body up to `320dp` (`calculateDiscmanLayout`) with cyan LCD & 4-button transport row. |
-| **80s/90s Cassette Walkman** | `CassetteWalkmanWidgetReceiver` | `widget_music_cassette_info.xml` | Enters `TALL` mode (`calculateCassetteLayout`) with full tape deck, J-card label, and 4 transport keys. |
-| **5G & Wi-Fi Network Quality** | `OneUiNetworkWidgetReceiver` | `widget_network_info.xml` | Enters `EXPANDED` mode (`calculateNetworkLayout`) showing 5G/Wi-Fi signal bars, carrier, and link speed. |
-| **Battery Thermal & Health** | `OneUiBatteryThermalWidgetReceiver` | `widget_battery_thermal_info.xml` | Enters `EXPANDED` mode (`calculateWeatherCardLayout`) showing temperature gauge, voltage/current, and power draw. |
-| **Combined Weather Overview** | `OneUiWeatherOverviewWidgetReceiver` | `widget_weather_overview_info.xml` | Enters `EXPANDED` mode (`calculateWeatherOverviewLayout`) showing all 4 tiles (Rain %, AQI, UV, Lunar %) and Cloud/PM2.5 footer (using `defaultWeight().fillMaxHeight()` on each `OverviewMetricTile` so `WidthModifier(Dimension.Expand)` is preserved). |
-| **Scientific Lunar Phase** | `OneUiMoonPhaseWidgetReceiver` | `widget_weather_moon_info.xml` | Enters `EXPANDED` mode (`calculateWeatherCardLayout`) with lunar phase sphere, synodic age, and elongation. |
-| **Solar Arc & Golden Hour** | `OneUiSunArcWidgetReceiver` | `widget_weather_sun_arc_info.xml` | Enters `EXPANDED` mode (`calculateWeatherCardLayout`) with solar elevation curve, light phase, and sunrise/sunset. |
-| **Night Sky & Stargazing** | `OneUiStargazingWidgetReceiver` | `widget_weather_stargazing_info.xml` | Enters `EXPANDED` mode (`calculateWeatherCardLayout`) with sky clarity score, cloud cover, and visible planets. |
-| **Astrology: Transits & Retrogrades** | `OneUiAstrologyWidgetReceiver` | `widget_astrology_info.xml` | Enters `EXPANDED` mode (`calculateAstrologyLayout`) showing Mercury orbital emblem, Sun/Moon signs, and 5-planet strip with `R`/`S` motion tags. |
+| **iPod Classic** | `IpodClassicWidgetReceiver` | `widget_music_ipod_info.xml` | `4×2` (`WIDE` mode: album art LCD + progress bar + Click Wheel). |
+| **2000s USB MP3 Stick** | `RetroMp3WidgetReceiver` | `widget_music_mp3_info.xml` | `4×2` (cyan track readout, 5-bar EQ, and ergonomic controls). |
+| **Circular CD Discman** | `DiscmanWidgetReceiver` | `widget_music_discman_info.xml` | `2×2` (1:1 circular body with cyan LCD & 4-button transport row). |
+| **80s/90s Cassette Walkman** | `CassetteWalkmanWidgetReceiver` | `widget_music_cassette_info.xml` | `4×2` (`WIDE` mode: tape deck, J-card label, and 4 transport keys). |
+| **5G & Wi-Fi Network Quality** | `OneUiNetworkWidgetReceiver` | `widget_network_info.xml` | `2×2` (`SQUARE` mode: 5G/Wi-Fi signal bars, carrier, and link speed). |
+| **Battery Thermal & Health** | `OneUiBatteryThermalWidgetReceiver` | `widget_battery_thermal_info.xml` | `2×2` (`SQUARE` mode: temperature gauge, voltage/current, and power draw). |
+| **Combined Weather Overview** | `OneUiWeatherOverviewWidgetReceiver` | `widget_weather_overview_info.xml` | `2×2` (all 4 tiles: Rain %, AQI, UV, Lunar % using `defaultWeight().fillMaxHeight()`). |
+| **Scientific Lunar Phase** | `OneUiMoonPhaseWidgetReceiver` | `widget_weather_moon_info.xml` | `4×2` (`EXPANDED` mode: lunar phase sphere, synodic age, and elongation). |
+| **Solar Arc & Golden Hour** | `OneUiSunArcWidgetReceiver` | `widget_weather_sun_arc_info.xml` | `2×2` (`SQUARE` mode: solar elevation curve, light phase, and sunrise/sunset). |
+| **Night Sky & Stargazing** | `OneUiStargazingWidgetReceiver` | `widget_weather_stargazing_info.xml` | `2×2` (`SQUARE` mode: sky clarity score, cloud cover, and visible planets). |
+| **Astrology: Transits & Retrogrades** | `OneUiAstrologyWidgetReceiver` | `widget_astrology_info.xml` | `4×2` (`EXPANDED` mode: Mercury orbital emblem, Sun/Moon signs, and 5-planet strip). |
 
 ### App Continuity, Flex Mode & Multi-Window
 To ensure smooth transitions when folding/unfolding, entering **Flex Mode** (hinge opened 75°–115°), or launching in split-screen/pop-up view:
