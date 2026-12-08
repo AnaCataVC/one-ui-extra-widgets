@@ -1191,7 +1191,7 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
                         background = innerBg,
                         showSubtitle = layout.showSubtitles,
                         sp = sp,
-                        modifier = GlanceModifier.defaultWeight().fillMaxSize()
+                        modifier = GlanceModifier.defaultWeight().fillMaxHeight()
                     )
                     Spacer(modifier = GlanceModifier.width(6.dp))
                     OverviewMetricTile(
@@ -1204,7 +1204,7 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
                         background = innerBg,
                         showSubtitle = layout.showSubtitles,
                         sp = sp,
-                        modifier = GlanceModifier.defaultWeight().fillMaxSize()
+                        modifier = GlanceModifier.defaultWeight().fillMaxHeight()
                     )
                     Spacer(modifier = GlanceModifier.width(6.dp))
                     OverviewMetricTile(
@@ -1217,7 +1217,7 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
                         background = innerBg,
                         showSubtitle = layout.showSubtitles,
                         sp = sp,
-                        modifier = GlanceModifier.defaultWeight().fillMaxSize()
+                        modifier = GlanceModifier.defaultWeight().fillMaxHeight()
                     )
                     Spacer(modifier = GlanceModifier.width(6.dp))
                     OverviewMetricTile(
@@ -1230,7 +1230,7 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
                         background = innerBg,
                         showSubtitle = layout.showSubtitles,
                         sp = sp,
-                        modifier = GlanceModifier.defaultWeight().fillMaxSize()
+                        modifier = GlanceModifier.defaultWeight().fillMaxHeight()
                     )
                 }
             } else {
@@ -1248,7 +1248,7 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
                         background = innerBg,
                         showSubtitle = layout.showSubtitles,
                         sp = sp,
-                        modifier = GlanceModifier.defaultWeight().fillMaxSize()
+                        modifier = GlanceModifier.defaultWeight().fillMaxHeight()
                     )
                     Spacer(modifier = GlanceModifier.width(8.dp))
                     OverviewMetricTile(
@@ -1261,7 +1261,7 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
                         background = innerBg,
                         showSubtitle = layout.showSubtitles,
                         sp = sp,
-                        modifier = GlanceModifier.defaultWeight().fillMaxSize()
+                        modifier = GlanceModifier.defaultWeight().fillMaxHeight()
                     )
                 }
                 Spacer(modifier = GlanceModifier.height(8.dp))
@@ -1279,7 +1279,7 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
                         background = innerBg,
                         showSubtitle = layout.showSubtitles,
                         sp = sp,
-                        modifier = GlanceModifier.defaultWeight().fillMaxSize()
+                        modifier = GlanceModifier.defaultWeight().fillMaxHeight()
                     )
                     Spacer(modifier = GlanceModifier.width(8.dp))
                     OverviewMetricTile(
@@ -1292,7 +1292,7 @@ class OneUiWeatherOverviewWidget : GlanceAppWidget() {
                         background = innerBg,
                         showSubtitle = layout.showSubtitles,
                         sp = sp,
-                        modifier = GlanceModifier.defaultWeight().fillMaxSize()
+                        modifier = GlanceModifier.defaultWeight().fillMaxHeight()
                     )
                 }
             }
