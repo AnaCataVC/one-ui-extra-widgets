@@ -244,17 +244,6 @@ object MusicCanvasRenderer {
             canvas.drawArc(ringRect, -90f, sweepDeg, false, progressPaint)
         }
 
-        // Subtle top-right lid-release latch accent on the inner rim
-        val latchR = bodyR * 0.96f
-        val latchRect = RectF(cx - latchR, cy - latchR, cx + latchR, cy + latchR)
-        val latchPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = OneUiCanvasPalette.DISCMAN_LATCH_ACCENT
-            style = Paint.Style.STROKE
-            strokeWidth = sizePx * 0.014f
-            strokeCap = Paint.Cap.ROUND
-        }
-        canvas.drawArc(latchRect, -64f, 22f, false, latchPaint)
-
         val titlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = OneUiCanvasPalette.DISCMAN_TITLE_TEXT
             textSize = sizePx * 0.052f
