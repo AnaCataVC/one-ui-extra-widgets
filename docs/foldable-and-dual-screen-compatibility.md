@@ -54,8 +54,16 @@ Because **One UI Extra Widgets** uses `SizeMode.Exact` and reads `LocalSize.curr
 ### Widgets Enabled on FlexWindow (`sub_screen`)
 | Widget | Receiver | Provider XML | FlexWindow Behavior (`~352 × 339 dp`) |
 | :--- | :--- | :--- | :--- |
+| **iPod Classic** | `IpodClassicWidgetReceiver` | `widget_music_ipod_info.xml` | Enters `TALL` mode (`calculateIpodLayout`) with full album art LCD, progress bar, and Click Wheel. |
+| **2000s USB MP3 Stick** | `RetroMp3WidgetReceiver` | `widget_music_mp3_info.xml` | Expands vertically (`calculateMp3Layout`) with cyan track readout, 5-bar EQ, and ergonomic controls. |
 | **Circular CD Discman** | `DiscmanWidgetReceiver` | `widget_music_discman_info.xml` | Scales circular body up to `320dp` (`calculateDiscmanLayout`) with cyan LCD & 4-button transport row. |
-| **Combined Weather Overview** | `OneUiWeatherOverviewWidgetReceiver` | `widget_weather_overview_info.xml` | Enters `EXPANDED` mode (`calculateWeatherOverviewLayout`) showing Rain %, AQI, UV, Lunar %, and Cloud/PM2.5 footer (zero temperature, zero zodiac). |
+| **80s/90s Cassette Walkman** | `CassetteWalkmanWidgetReceiver` | `widget_music_cassette_info.xml` | Enters `TALL` mode (`calculateCassetteLayout`) with full tape deck, J-card label, and 4 transport keys. |
+| **5G & Wi-Fi Network Quality** | `OneUiNetworkWidgetReceiver` | `widget_network_info.xml` | Enters `EXPANDED` mode (`calculateNetworkLayout`) showing 5G/Wi-Fi signal bars, carrier, and link speed. |
+| **Battery Thermal & Health** | `OneUiBatteryThermalWidgetReceiver` | `widget_battery_thermal_info.xml` | Enters `EXPANDED` mode (`calculateWeatherCardLayout`) showing temperature gauge, voltage/current, and power draw. |
+| **Combined Weather Overview** | `OneUiWeatherOverviewWidgetReceiver` | `widget_weather_overview_info.xml` | Enters `EXPANDED` mode (`calculateWeatherOverviewLayout`) showing all 4 tiles (Rain %, AQI, UV, Lunar %) and Cloud/PM2.5 footer (using `defaultWeight().fillMaxHeight()` on each `OverviewMetricTile` so `WidthModifier(Dimension.Expand)` is preserved). |
+| **Scientific Lunar Phase** | `OneUiMoonPhaseWidgetReceiver` | `widget_weather_moon_info.xml` | Enters `EXPANDED` mode (`calculateWeatherCardLayout`) with lunar phase sphere, synodic age, and elongation. |
+| **Solar Arc & Golden Hour** | `OneUiSunArcWidgetReceiver` | `widget_weather_sun_arc_info.xml` | Enters `EXPANDED` mode (`calculateWeatherCardLayout`) with solar elevation curve, light phase, and sunrise/sunset. |
+| **Night Sky & Stargazing** | `OneUiStargazingWidgetReceiver` | `widget_weather_stargazing_info.xml` | Enters `EXPANDED` mode (`calculateWeatherCardLayout`) with sky clarity score, cloud cover, and visible planets. |
 | **Astrology: Transits & Retrogrades** | `OneUiAstrologyWidgetReceiver` | `widget_astrology_info.xml` | Enters `EXPANDED` mode (`calculateAstrologyLayout`) showing Mercury orbital emblem, Sun/Moon signs, and 5-planet strip with `R`/`S` motion tags. |
 
 ### App Continuity, Flex Mode & Multi-Window
