@@ -67,6 +67,14 @@ class CoverScreenConfigTest {
                 "$xmlFileName must include keyguard in android:widgetCategory",
                 providerXml.contains("android:widgetCategory=\"home_screen|keyguard\"")
             )
+            val hasSupportedCoverSize =
+                (providerXml.contains("android:targetCellWidth=\"2\"") ||
+                    providerXml.contains("android:targetCellWidth=\"4\"")) &&
+                    providerXml.contains("android:targetCellHeight=\"2\"")
+            assertTrue(
+                "$xmlFileName must default to 2x2 or 4x2 so FlexWindow displays it without resizing",
+                hasSupportedCoverSize
+            )
         }
 
         for ((receiverName, xmlFileName) in expectedHomeOnlyMicroWidgets) {
