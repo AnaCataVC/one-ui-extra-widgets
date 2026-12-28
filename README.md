@@ -166,3 +166,9 @@ The resulting debug APK will be generated at:
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+
+## In-app Updates
+
+This app automatically checks public GitHub Releases (https://api.github.com/repos/AnaCataVC/one-ui-extra-widgets/releases/latest) once every 24 hours using ETag caching (If-None-Match / 304 Not Modified), and lets you check on demand from the Updates card on the home screen. When a newer version is available, a dialog shows the release notes and opens the APK download in your browser (no REQUEST_INSTALL_PACKAGES permission is required).
+
+- **Privacy:** Update checks send no personal or usage data.
