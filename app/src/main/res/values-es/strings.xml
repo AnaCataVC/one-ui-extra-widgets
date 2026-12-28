@@ -118,4 +118,17 @@
     <string name="music_app_picker_cancel">Cancelar</string>
     <string name="perm_restricted_setting_hint">Si el interruptor aparece bloqueado (\"Ajuste restringido\"), abre Info de la app, toca ⋮ (arriba a la derecha) → Permitir ajustes restringidos y vuelve a activar el acceso a notificaciones.</string>
     <string name="perm_open_app_info">Abrir info de la app</string>
+
+    <!-- Actualizaciones en la app -->
+    <string name="update_card_title">Actualizaciones</string>
+    <string name="update_current_version">Versión instalada: v%1$s</string>
+    <string name="update_check_button">Buscar actualizaciones</string>
+    <string name="update_checking">Buscando…</string>
+    <string name="update_up_to_date">Tienes la versión más reciente.</string>
+    <string name="update_check_failed">No se pudo verificar actualizaciones ahora.</string>
+    <string name="update_dialog_title">Actualización disponible (v%1$s)</string>
+    <string name="update_dialog_versions">Instalada: v%1$s → Nueva: v%2$s</string>
+    <string name="update_action_download">Descargar</string>
+    <string name="update_action_later">Más tarde</string>
+    <string name="update_privacy_note">Solo consulta releases públicos en api.github.com. No envía datos personales ni de uso.</string>
 </resources>

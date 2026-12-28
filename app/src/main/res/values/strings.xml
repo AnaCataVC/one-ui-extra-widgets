@@ -118,4 +118,17 @@
     <string name="music_app_picker_cancel">Cancel</string>
     <string name="perm_restricted_setting_hint">If the switch is greyed out (\"Restricted setting\"), open App info, tap ⋮ (top right) → Allow restricted settings, then enable notification access again.</string>
     <string name="perm_open_app_info">Open app info</string>
+
+    <!-- In-app Updates -->
+    <string name="update_card_title">App Updates</string>
+    <string name="update_current_version">Installed version: v%1$s</string>
+    <string name="update_check_button">Check for updates</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_up_to_date">You are up to date.</string>
+    <string name="update_check_failed">Could not check for updates right now.</string>
+    <string name="update_dialog_title">Update available (v%1$s)</string>
+    <string name="update_dialog_versions">Installed: v%1$s → New: v%2$s</string>
+    <string name="update_action_download">Download</string>
+    <string name="update_action_later">Later</string>
+    <string name="update_privacy_note">Checks only public releases on api.github.com. No personal or usage data is sent.</string>
 </resources>

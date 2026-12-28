@@ -35,6 +35,10 @@ fun HomeScreen(
     hasPhonePermission: Boolean,
     hasNotificationAccess: Boolean,
     openMusicAppPickerOnStart: Boolean,
+    installedVersion: String,
+    isCheckingUpdate: Boolean,
+    updateStatusMessage: String?,
+    onCheckForUpdates: () -> Unit,
     onLanguageChange: (AppLanguage) -> Unit,
     onRequestRuntimePermissions: () -> Unit,
     onOpenNotificationAccess: () -> Unit,
@@ -62,6 +66,41 @@ fun HomeScreen(
         }
 
         MusicAppPickerCard(openPickerOnStart = openMusicAppPickerOnStart)
+
+        // Updates Card
+        OneUiCard(title = stringResource(R.string.update_card_title)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+                    Text(
+                        text = stringResource(R.string.update_current_version, installedVersion),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = updateStatusMessage ?: stringResource(R.string.update_privacy_note),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                FilledTonalButton(
+                    onClick = onCheckForUpdates,
+                    enabled = !isCheckingUpdate
+                ) {
+                    Text(
+                        text = if (isCheckingUpdate) {
+                            stringResource(R.string.update_checking)
+                        } else {
+                            stringResource(R.string.update_check_button)
+                        },
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                }
+            }
+        }
 
         // Permissions Status Card
         OneUiCard(title = stringResource(R.string.permissions_card_title)) {

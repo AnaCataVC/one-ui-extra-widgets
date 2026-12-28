@@ -16,6 +16,7 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -34,7 +35,11 @@ import com.anacatavc.oneuiextrawidgets.data.battery.BatteryThermalMonitor
 import com.anacatavc.oneuiextrawidgets.data.network.NetworkQualityMonitor
 import com.anacatavc.oneuiextrawidgets.data.preferences.AppPreferences
 import com.anacatavc.oneuiextrawidgets.data.preferences.CachedWeatherState
+import com.anacatavc.oneuiextrawidgets.data.update.GitHubUpdateChecker
+import com.anacatavc.oneuiextrawidgets.data.update.UpdateCheckResult
+import com.anacatavc.oneuiextrawidgets.data.update.UpdateInfo
 import com.anacatavc.oneuiextrawidgets.data.weather.OpenMeteoClient
+import com.anacatavc.oneuiextrawidgets.ui.components.UpdateAvailableDialog
 import com.anacatavc.oneuiextrawidgets.ui.screens.AstrologyDetailScreen
 import com.anacatavc.oneuiextrawidgets.ui.screens.HomeScreen
 import com.anacatavc.oneuiextrawidgets.ui.screens.NetworkDetailScreen
@@ -60,6 +65,8 @@ class MainActivity : AppCompatActivity() {
         const val TAB_WEATHER = 1
         const val TAB_ASTROLOGY = 2
         const val TAB_NETWORK = 3
+        private const val UPDATE_REPO_OWNER = "AnaCataVC"
+        private const val UPDATE_REPO_NAME = "one-ui-extra-widgets"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -101,6 +108,37 @@ class MainActivity : AppCompatActivity() {
                 }
                 var hasNotifAccess by remember {
                     mutableStateOf(PermissionHelper.hasNotificationListenerAccess(this))
+                }
+                val installedVersion = remember {
+                    GitHubUpdateChecker.getInstalledVersionName(this) ?: "?"
+                }
+                var availableUpdate by remember { mutableStateOf<UpdateInfo?>(null) }
+                var isCheckingUpdate by remember { mutableStateOf(false) }
+                var updateStatusMessage by remember { mutableStateOf<String?>(null) }
+
+                LaunchedEffect(Unit) {
+                    val result = GitHubUpdateChecker.checkForUpdate(
+                        context = this@MainActivity,
+                        owner = UPDATE_REPO_OWNER,
+                        repo = UPDATE_REPO_NAME,
+                        force = false
+                    )
+                    if (result is UpdateCheckResult.Available &&
+                        !GitHubUpdateChecker.isVersionDismissed(this@MainActivity, result.info.latestVersion)
+                    ) {
+                        availableUpdate = result.info
+                    }
+                }
+
+                availableUpdate?.let { info ->
+                    UpdateAvailableDialog(
+                        info = info,
+                        onDismissLater = {
+                            GitHubUpdateChecker.dismissVersion(this@MainActivity, info.latestVersion)
+                            availableUpdate = null
+                        },
+                        onDownloaded = { availableUpdate = null }
+                    )
                 }
 
                 val permissionLauncher = rememberLauncherForActivityResult(
@@ -206,6 +244,33 @@ class MainActivity : AppCompatActivity() {
                                 hasPhonePermission = hasPhonePerm,
                                 hasNotificationAccess = hasNotifAccess,
                                 openMusicAppPickerOnStart = openMusicAppPicker,
+                                installedVersion = installedVersion,
+                                isCheckingUpdate = isCheckingUpdate,
+                                updateStatusMessage = updateStatusMessage,
+                                onCheckForUpdates = {
+                                    scope.launch {
+                                        isCheckingUpdate = true
+                                        updateStatusMessage = null
+                                        when (
+                                            val result = GitHubUpdateChecker.checkForUpdate(
+                                                context = this@MainActivity,
+                                                owner = UPDATE_REPO_OWNER,
+                                                repo = UPDATE_REPO_NAME,
+                                                force = true
+                                            )
+                                        ) {
+                                            is UpdateCheckResult.Available -> availableUpdate = result.info
+                                            is UpdateCheckResult.UpToDate -> {
+                                                updateStatusMessage = getString(R.string.update_up_to_date)
+                                            }
+                                            is UpdateCheckResult.Error -> {
+                                                updateStatusMessage = getString(R.string.update_check_failed)
+                                            }
+                                            is UpdateCheckResult.SkippedCooldown -> Unit
+                                        }
+                                        isCheckingUpdate = false
+                                    }
+                                },
                                 onLanguageChange = { selectedLanguage = it },
                                 onRequestRuntimePermissions = {
                                     permissionLauncher.launch(PermissionHelper.requiredRuntimePermissions())
