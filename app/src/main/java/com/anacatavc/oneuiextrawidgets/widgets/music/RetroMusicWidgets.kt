@@ -183,7 +183,13 @@ class IpodClassicWidget : GlanceAppWidget() {
                     isCompactLayout = layout.mode == IpodLayoutMode.COMPACT
                 )
             }
-            val lcdClickIntent = if (media.hasNotificationAccess) menuIntent else notifSettingsIntent
+            val lcdClickIntent = rememberInfoClickIntent(
+                context = context,
+                media = media,
+                preferredPackage = preferredApp,
+                menuIntent = menuIntent,
+                notifSettingsIntent = notifSettingsIntent
+            )
 
             if (layout.mode == IpodLayoutMode.WIDE) {
                 Row(
@@ -614,7 +620,13 @@ class RetroMp3Widget : GlanceAppWidget() {
                 if (isSpanish) "Reproducir" else "Play"
             }
             val playPauseIcon = if (media.isPlaying) R.drawable.ic_media_pause else R.drawable.ic_media_play
-            val lcdClickIntent = if (media.hasNotificationAccess) menuIntent else notifSettingsIntent
+            val lcdClickIntent = rememberInfoClickIntent(
+                context = context,
+                media = media,
+                preferredPackage = preferredApp,
+                menuIntent = menuIntent,
+                notifSettingsIntent = notifSettingsIntent
+            )
 
             val progressFraction = if (media.durationMs > 0L) {
                 (media.positionMs.toFloat() / media.durationMs.toFloat()).coerceIn(0.05f, 1f)
@@ -1036,7 +1048,13 @@ class DiscmanWidget : GlanceAppWidget() {
             }
             val playPauseIcon = if (media.isPlaying) R.drawable.ic_media_pause else R.drawable.ic_media_play
             val compactMode = layout.discSizeDp < 190f
-            val lcdClickIntent = if (media.hasNotificationAccess) menuIntent else notifSettingsIntent
+            val lcdClickIntent = rememberInfoClickIntent(
+                context = context,
+                media = media,
+                preferredPackage = preferredApp,
+                menuIntent = menuIntent,
+                notifSettingsIntent = notifSettingsIntent
+            )
             val systemScale = OneUiGlanceTokens.systemFontScale(context)
             val sp: (Float) -> TextUnit = { base ->
                 OneUiGlanceTokens.scaledSp(

@@ -86,3 +86,52 @@ internal fun rememberPlayAction(context: Context, media: ActiveMediaState, prefe
     val pickerIntent = remember { buildMusicAppPickerIntent(context) }
     return resolvePlayAction(media, preferredPackage, launchIntent, pickerIntent)
 }
+
+internal enum class InfoClickTarget {
+    NOTIFICATION_SETTINGS,
+    ACTIVE_MUSIC_APP,
+    PREFERRED_MUSIC_APP,
+    WIDGET_APP_MENU
+}
+
+/**
+ * Decides what tapping a music widget's display/info surface opens.
+ */
+internal fun resolveInfoClickTarget(
+    hasNotificationAccess: Boolean,
+    isActiveLaunchable: Boolean,
+    isPreferredLaunchable: Boolean
+): InfoClickTarget = when {
+    !hasNotificationAccess -> InfoClickTarget.NOTIFICATION_SETTINGS
+    isActiveLaunchable -> InfoClickTarget.ACTIVE_MUSIC_APP
+    isPreferredLaunchable -> InfoClickTarget.PREFERRED_MUSIC_APP
+    else -> InfoClickTarget.WIDGET_APP_MENU
+}
+
+@Composable
+internal fun rememberInfoClickIntent(
+    context: Context,
+    media: ActiveMediaState,
+    preferredPackage: String?,
+    menuIntent: Intent,
+    notifSettingsIntent: Intent
+): Intent {
+    val activeIntent = remember(media.packageName) {
+        buildPreferredAppLaunchIntent(context, media.packageName)
+    }
+    val preferredIntent = remember(preferredPackage) {
+        buildPreferredAppLaunchIntent(context, preferredPackage)
+    }
+    return when (
+        resolveInfoClickTarget(
+            hasNotificationAccess = media.hasNotificationAccess,
+            isActiveLaunchable = activeIntent != null,
+            isPreferredLaunchable = preferredIntent != null
+        )
+    ) {
+        InfoClickTarget.NOTIFICATION_SETTINGS -> notifSettingsIntent
+        InfoClickTarget.ACTIVE_MUSIC_APP -> requireNotNull(activeIntent)
+        InfoClickTarget.PREFERRED_MUSIC_APP -> requireNotNull(preferredIntent)
+        InfoClickTarget.WIDGET_APP_MENU -> menuIntent
+    }
+}

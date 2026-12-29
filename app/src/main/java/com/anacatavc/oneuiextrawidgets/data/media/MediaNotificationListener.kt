@@ -19,9 +19,11 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import android.util.Log
 import android.view.KeyEvent
+import androidx.core.content.ContextCompat
 import com.anacatavc.oneuiextrawidgets.utils.LocaleHelper
 import com.anacatavc.oneuiextrawidgets.utils.PermissionHelper
 import com.anacatavc.oneuiextrawidgets.widgets.music.RetroMusicWidgetUpdater
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -79,9 +81,11 @@ class MediaNotificationListener : NotificationListenerService() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var sessionManager: MediaSessionManager? = null
     private var sessionsListener: MediaSessionManager.OnActiveSessionsChangedListener? = null
+    private var screenStateReceiver: BroadcastReceiver? = null
 
     override fun onListenerConnected() {
         super.onListenerConnected()
+        registerScreenStateReceiver()
         registerActiveSessionsListener()
         refreshActiveMediaSession(applicationContext, serviceScope)
     }
@@ -99,10 +103,46 @@ class MediaNotificationListener : NotificationListenerService() {
     }
 
     override fun onDestroy() {
+        unregisterScreenStateReceiver()
         unregisterActiveSessionsListener()
         clearControllerCallback()
         serviceScope.cancel()
         super.onDestroy()
+    }
+
+    private fun registerScreenStateReceiver() {
+        if (screenStateReceiver != null) return
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                if (
+                    intent?.action == Intent.ACTION_SCREEN_ON ||
+                    intent?.action == Intent.ACTION_USER_PRESENT
+                ) {
+                    refreshActiveMediaSession(applicationContext, serviceScope)
+                }
+            }
+        }
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_ON)
+            addAction(Intent.ACTION_USER_PRESENT)
+        }
+        runCatching {
+            ContextCompat.registerReceiver(
+                this,
+                receiver,
+                filter,
+                ContextCompat.RECEIVER_NOT_EXPORTED
+            )
+            screenStateReceiver = receiver
+        }.onFailure { err ->
+            Log.w("MediaNotification", "Failed registering screen state receiver", err)
+        }
+    }
+
+    private fun unregisterScreenStateReceiver() {
+        val receiver = screenStateReceiver ?: return
+        runCatching { unregisterReceiver(receiver) }
+        screenStateReceiver = null
     }
 
     private fun registerActiveSessionsListener() {
@@ -291,7 +331,12 @@ class MediaNotificationListener : NotificationListenerService() {
                         val livePos = computeLivePositionMs(playback, current.durationMs)
                         if (livePos != current.positionMs) {
                             _mediaState.value = current.copy(positionMs = livePos)
-                            RetroMusicWidgetUpdater.updateAllMusicWidgets(appContext)
+                            runCatching {
+                                RetroMusicWidgetUpdater.updateAllMusicWidgets(appContext)
+                            }.onFailure { err ->
+                                if (err is CancellationException) throw err
+                                Log.w("MediaNotification", "Failed updating music widgets on tick", err)
+                            }
                         }
                     }
                 }

@@ -246,7 +246,13 @@ class CassetteWalkmanWidget : GlanceAppWidget() {
                     isCompactLayout = layout.mode == CassetteLayoutMode.COMPACT
                 )
             }
-            val infoClickIntent = if (media.hasNotificationAccess) menuIntent else notifSettingsIntent
+            val infoClickIntent = rememberInfoClickIntent(
+                context = context,
+                media = media,
+                preferredPackage = preferredApp,
+                menuIntent = menuIntent,
+                notifSettingsIntent = notifSettingsIntent
+            )
             val barMaxWidthDp = resolveCassetteBarMaxWidth(size.width.value, layout)
             val isCompact = layout.mode == CassetteLayoutMode.COMPACT
             val deck = @Composable {
